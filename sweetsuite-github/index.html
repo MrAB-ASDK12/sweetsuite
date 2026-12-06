@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SweetSuite</title>
+<meta name="description" content="Free classroom apps from across the web, sorted by the teachers who use them.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%23c2621f'/%3E%3Crect x='19' y='2' width='13' height='13' rx='3' fill='%238f2d1f'/%3E%3Crect x='2' y='19' width='13' height='13' rx='3' fill='%232f5d85'/%3E%3Crect x='19' y='19' width='13' height='13' rx='3' fill='%23d9a03a'/%3E%3C/svg%3E">
+<script src="config.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, teacher-to-teacher, quietly confident; a trail map more than a storefront
+   IDEA: a fall forest: slate and lake-blue as the ground, maple red and burnt orange as the marks people leave
+   PICTURE: the live catalog itself under a slim slate bar, edged with a strip of fall leaf colours
+   COLOUR and TYPE: slate #24313f, lake blue #2f5d85, burnt orange #c2621f, maple #8f2d1f; Lilita One + Nunito Sans
+   LAYOUT: one compact bar (mark, name, counts, search), filter rows, then a card grid; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#141b23);--card:light-dark(#fff,#1d2631);--ink:light-dark(#1d2733,#e6ebf0);--soft:light-dark(#5b6b7b,#9aabbb);--line:light-dark(#d6dde4,#2d3a48);--slate:#24313f;--blue:light-dark(#2f5d85,#7fb0da);--bluebg:light-dark(#dde8f2,#203447);--rasp:#c2621f;--rasp2:light-dark(#9c3a1e,#f0915a);--mint:light-dark(#2f5d85,#7fb0da);--mintbg:light-dark(#dde8f2,#203447);--chip:light-dark(#eef1f4,#26323f);--maple:light-dark(#8f2d1f,#e0694f);--orange:#c2621f;--orangebg:light-dark(#fbe6d6,#3d2616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.note{font-size:13.5px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--slate);color:#e6ebf0;padding:14px max(5vw,16px) 16px;position:relative}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f2d1f 0 22%,#c2621f 22% 44%,#d9a03a 44% 58%,#5f7f4e 58% 72%,#2f5d85 72% 100%)}
+.bar{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand svg{width:34px;height:34px;flex:none}
+.brand h1{font-size:28px;color:#fff;letter-spacing:.2px}
+.brand span{font-size:14px;color:#9fb1c3;max-width:34ch;line-height:1.3}
+.stats{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#9fb1c3}
+.stats b{font:18px "Lilita One",sans-serif;color:#fff;margin-right:4px}
+.sbox{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;color:#1d2733;border-radius:12px;padding:5px 8px 5px 12px;margin-top:12px}
+.sbox svg{width:18px;height:18px;flex:none;color:#5b6b7b}
+.sbox input{flex:1 1 220px;border:0;outline:0;font-size:16px;padding:8px 4px;background:transparent;color:#1d2733}
+.sel{display:inline-flex;align-items:center;gap:6px;background:#2f5d85;color:#fff;border:0;border-radius:999px;padding:5px 11px;font-weight:700;font-size:14px;cursor:pointer}
+.proto{display:block;margin-top:8px;font-size:12.5px;color:#9fb1c3}
+.mybtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;background:#c2621f;color:#fff;font-weight:800;font-size:14.5px;padding:9px 14px;cursor:pointer;min-height:40px}
+.mybtn b{background:#fff;color:#9c3a1e;border-radius:999px;padding:0 8px;font-size:13px}
+.mybtn[aria-pressed=true]{background:#fff;color:#24313f}.mybtn[aria-pressed=true] b{background:#c2621f;color:#fff}
+.howbtn{border:1.5px solid #5b6f84;background:transparent;color:#e6ebf0;border-radius:10px;padding:8px 13px;font-weight:700;font-size:14.5px;cursor:pointer;min-height:40px}
+.howbtn[aria-pressed=true]{background:#e6ebf0;color:#24313f;border-color:#e6ebf0}
+body[data-view=how] .rows,body[data-view=how] main,body[data-view=how] .subs{display:none}
+body:not([data-view=how]) #howto{display:none}
+body[data-view=add] .rows,body[data-view=add] main,body[data-view=add] #howto{display:none}
+body:not([data-view=add]) .subs{display:none}
+.addb{background:#2f5d85;border-color:#2f5d85;color:#fff}
+.back{border:2px dashed var(--orange);background:transparent;color:var(--rasp2);border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer;min-height:40px;margin-bottom:14px}
+.back:hover{background:var(--orangebg)}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pkb.sm{text-transform:none;letter-spacing:0;font-size:12.5px;min-height:30px;padding:3px 10px}
+.mstd{border:0;background:none;color:var(--rasp2);font-weight:800;font-size:12.5px;padding:2px 0;cursor:pointer;text-align:left;width:max-content}
+.askstd{margin-top:8px}
+.mhint{margin:-4px 4px 10px;font-size:12.5px;color:var(--soft);line-height:1.35}
+.stds .sv{overflow:visible;position:relative}
+.stds .sv>button:first-of-type{border-radius:8px 0 0 8px}.stds .sv>button:last-of-type{border-radius:0 8px 8px 0}
+.sv .tip{position:absolute;left:0;bottom:calc(100% + 9px);z-index:30;width:max-content;max-width:min(290px,78vw);background:#24313f;color:#e6ebf0;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:600;line-height:1.4;box-shadow:0 10px 26px rgba(0,0,0,.28);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s,transform .15s,visibility .15s;pointer-events:none;text-decoration:none}
+.sv .tip::after{content:"";position:absolute;left:18px;top:100%;border:7px solid transparent;border-top-color:#24313f}
+.sv .tip b{display:block;font:15px "Lilita One",sans-serif;color:#fff;margin-bottom:2px}
+.sv .tip small{display:block;color:#9fb1c3;font-weight:600;font-size:12px;margin-top:5px}
+.sv:hover .tip,.sv:focus-within .tip{opacity:1;visibility:visible;transform:none}
+@media(max-width:600px){.brand span{display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <div class="bar">
+    <div class="brand">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#c2621f"/><rect x="19" y="2" width="13" height="13" rx="3" fill="#8f2d1f"/><rect x="2" y="19" width="13" height="13" rx="3" fill="#2f5d85"/><rect x="19" y="19" width="13" height="13" rx="3" fill="#d9a03a"/></svg>
+      <h1>SweetSuite</h1>
+      <span>Free classroom apps from across the web, sorted by the teachers who use them</span>
+    </div>
+    <button class="howbtn addb" id="addBtn" type="button" aria-pressed="false">+ Add an app</button>
+    <button class="howbtn" id="howBtn" type="button" aria-pressed="false">How to use</button>
+    <button class="mybtn" id="myBtn" type="button" aria-pressed="false">★ My SweetSuite <b id="myN">0</b></button>
+    <div class="stats" id="stats"></div>
+  </div>
+  <form class="sbox" id="sform" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    <span id="selTags" style="display:contents"></span>
+    <input id="q" type="search" placeholder="Search apps, or type #tag and press Enter" aria-label="Search apps" autocomplete="off" data-ac="search" role="combobox" aria-autocomplete="list" aria-controls="ac" aria-expanded="false">
+  </form>
+  <span class="proto">Prototype · starter tags were suggested by AI and are waiting for teachers' votes</span>
+</div></header>
+
+<style>
+.rows{padding-top:22px;padding-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.lbl{font-weight:800;font-size:13px;color:var(--soft);min-width:5.5em}
+.c{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;min-height:36px}
+.c small{color:var(--soft);margin-left:4px}
+.c[aria-pressed=true]{background:var(--blue);color:var(--card);border-color:var(--blue)}
+.c.use{border-color:var(--orange);color:var(--rasp2);font-weight:700}
+.c.use[aria-pressed=true]{background:var(--orange);color:#fff}
+.c[aria-pressed=true] small{color:inherit;opacity:.7}
+.more{background:none;border:0;color:var(--rasp2);font-weight:700;cursor:pointer;padding:6px}
+.c.zero{opacity:.42}.c small{transition:color .2s}
+.stdp{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--orange);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+body[data-view=mine] .stdp{display:none}
+.stdh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.stdh h2{font-size:22px}
+.gapnote{font-size:13px;color:var(--soft)}
+.crumb{display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center;font-size:14px;margin-bottom:10px}
+.crumb button{border:0;background:none;color:var(--blue);font-weight:800;cursor:pointer;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+.crumb span{color:var(--soft)}.crumb b{padding:6px 2px}
+.stdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px}
+.sc{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 11px;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px}
+.sc b{font-size:14.5px;line-height:1.3}.sc small{font-size:12.5px;color:var(--soft)}
+.sc .n{font-weight:800;color:var(--rasp2)}
+.sc[aria-pressed=true]{border-color:var(--blue);background:var(--bluebg)}
+.sc.gap{border-style:dashed;background:transparent}
+.cc.std{background:var(--orangebg);color:var(--rasp2)}
+.fwt{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.fwt button{border:0;background:var(--card);padding:6px 12px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:36px}
+.fwt button[aria-pressed=true]{background:var(--slate);color:#fff}
+.stds{display:flex;flex-wrap:wrap;gap:6px}
+.sv{display:inline-flex;align-items:stretch;border-radius:8px;background:var(--orangebg);overflow:hidden}
+.sv .cc.std{border-radius:0}
+.vb{border:0;border-left:1.5px solid var(--card);background:transparent;color:var(--soft);font-size:12.5px;font-weight:800;padding:3px 8px;cursor:pointer;min-height:30px}
+.vb[aria-pressed=true]{background:var(--blue);color:var(--card)}
+.sv.drop .cc.std{text-decoration:line-through;opacity:.6}
+.sug summary{cursor:pointer;font-size:13px;color:var(--blue);font-weight:700;padding:4px 0;width:max-content}
+.pkb{border:1.5px dashed var(--orange);background:transparent;color:var(--rasp2);border-radius:10px;padding:5px 12px;font-weight:800;font-size:13.5px;cursor:pointer;min-height:36px;width:max-content}
+.pkb:hover{background:var(--orangebg)}
+.fstd{display:grid;gap:6px}.flbl{font-weight:700;font-size:14px}
+.pchips{display:grid;gap:6px}.pchips:empty{display:none}
+.pchip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--orangebg);color:var(--rasp2);border-radius:10px;padding:5px 4px 5px 11px;font-size:13.5px;line-height:1.35}
+.pchip small{color:var(--soft);font-size:12.5px}
+.pchip button{border:0;background:none;color:inherit;font-weight:800;cursor:pointer;padding:4px 9px;min-height:34px;border-radius:8px}
+.spk{border:0;border-radius:18px;padding:0;width:min(700px,94vw);max-height:88vh;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.spk::backdrop{background:rgba(20,30,40,.55)}
+.spk[open]{display:flex;flex-direction:column}
+.spkh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px 2px}
+.spkh h2{font-size:26px}
+.spkx{border:0;background:var(--chip);color:var(--ink);border-radius:10px;font-weight:800;cursor:pointer;min-width:40px;min-height:40px}
+.spkfor{margin:0;padding:0 18px 10px;font-size:14px;color:var(--soft)}
+.spkb{padding:4px 18px 16px;overflow-y:auto;flex:1}
+.pstep{font-weight:800;font-size:14px;color:var(--soft);margin:2px 0 8px}
+.pcodes{display:flex;flex-wrap:wrap;gap:8px}
+.pcode{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 13px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:44px;text-align:left}
+.pcode small{display:block;font-weight:600;font-size:12px;color:var(--soft)}
+.pcode[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--card)}.pcode[aria-pressed=true] small{color:inherit;opacity:.8}
+.pcode:disabled{opacity:.5;cursor:default}
+.ptype{margin-top:16px}
+.spkf{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:var(--bg);border-radius:0 0 18px 18px}
+.spkf #spkSel{flex:1 1 240px;font-size:14px;line-height:1.35}
+.spkf .go{background:var(--orange)}.spkf .go:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.spk{width:100vw;max-width:100vw;margin:auto 0 0;border-radius:18px 18px 0 0;max-height:90vh}.spkf{border-radius:0}}
+.rows .wrap{position:relative}
+.mbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.mw{display:inline-flex}
+.mb{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;font-weight:800;font-size:14.5px;cursor:pointer;min-height:42px;white-space:nowrap;max-width:min(78vw,340px);overflow:hidden;text-overflow:ellipsis}
+.mb.on{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.mb.hasx{border-radius:999px 0 0 999px;padding-right:10px}
+.mb[aria-expanded=true]{border-color:var(--orange);box-shadow:0 0 0 3px var(--orangebg)}
+.mclr{border:1.5px solid var(--blue);border-left:1px solid rgba(255,255,255,.4);background:var(--blue);color:var(--card);border-radius:0 999px 999px 0;padding:0 12px;font-weight:800;cursor:pointer;min-height:42px}
+.mp{display:none;position:absolute;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(20,30,40,.2);padding:10px 10px 12px;width:min(340px,100%);max-height:min(460px,70vh);overflow-y:auto}
+.mp.on{display:block}.mp.wide{width:min(560px,100%)}
+.mph{display:flex;justify-content:space-between;align-items:center;margin:0 4px 8px}
+.mph b{font:21px "Lilita One",sans-serif}
+.mdone{border:0;background:none;color:var(--blue);font-weight:800;cursor:pointer;padding:6px 4px;min-height:40px}
+.mp .lbl{display:none}.mp .row{margin:0}.mp .c[hidden]{display:none}
+.mp .row.list{flex-direction:column;align-items:stretch;gap:2px;flex-wrap:nowrap}
+.mp .list .c{border:0;border-radius:9px;display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;min-height:40px}
+.mp .list .c:hover{background:var(--chip)}
+.mp .list .c[aria-pressed=true]{background:var(--bluebg);color:var(--blue);font-weight:800}
+.mp .list .c.sub{padding-left:30px;font-size:14px;min-height:36px}
+.mfind{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;font-size:16px;background:var(--bg);margin-bottom:10px}
+.mp .list .c.d0{padding-left:12px;font-weight:800}.mp .list .c.d1{padding-left:28px}.mp .list .c.d2{padding-left:46px;font-size:13.5px}.mp .list .c.d3{padding-left:62px;font-size:13.5px}
+.tree{display:flex;flex-wrap:wrap;gap:6px}
+.hc{display:inline-flex;align-items:stretch;border-radius:8px;background:var(--bluebg);border:1.5px solid transparent;overflow:hidden}
+.hc button{border:0;background:none;color:var(--blue);font-weight:700;font-size:13px;padding:3px 9px;cursor:pointer;min-height:30px}
+.hc.auto{background:transparent;border:1.5px dashed var(--line)}
+.hc.auto button{color:var(--soft)}
+.hc .hn{border-left:1.5px dashed var(--line);font-weight:800;padding:3px 8px}
+.hc .hn[aria-pressed=true]{background:var(--maple);color:#fff}
+.mpf,.mback{display:none}
+@media(max-width:600px){.mp{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto!important;max-height:80vh;border-radius:18px 18px 0 0;padding:8px 14px 0;z-index:41}
+ .mp::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:2px auto 8px}
+ .mback.on{display:block;position:fixed;inset:0;background:rgba(20,30,40,.45);z-index:40}
+ .mpf{display:block;position:sticky;bottom:0;background:var(--card);padding:10px 0 14px;margin-top:8px}
+ .mshow{width:100%;border:0;border-radius:12px;background:var(--blue);color:var(--card);font-weight:800;padding:12px;min-height:48px;cursor:pointer}}
+</style>
+<section class="band rows"><div class="wrap">
+  <div class="stdp" id="stdBox"></div>
+  <div class="mbar" id="mbar" role="group" aria-label="Filters">
+    <span class="mw"><button type="button" class="mb" data-menu="subj" aria-expanded="false" aria-controls="mp-subj">Subject ▾</button><button type="button" class="mclr" data-clear="subj" hidden aria-label="Clear subject">✕</button></span>
+    <span class="mw"><button type="button" class="mb" data-menu="typ" aria-expanded="false" aria-controls="mp-typ">Type ▾</button><button type="button" class="mclr" data-clear="typ" hidden aria-label="Clear type">✕</button></span>
+    <span class="mw"><button type="button" class="mb" data-menu="grade" aria-expanded="false" aria-controls="mp-grade">Grade ▾</button><button type="button" class="mclr" data-clear="grade" hidden aria-label="Clear grade">✕</button></span>
+    <span class="mw"><button type="button" class="mb" data-menu="tag" aria-expanded="false" aria-controls="mp-tag">Tags ▾</button><button type="button" class="mclr" data-clear="tag" hidden aria-label="Clear tags">✕</button></span>
+    <span class="mw"><button type="button" class="mb" data-menu="src" aria-expanded="false" aria-controls="mp-src">Found on ▾</button><button type="button" class="mclr" data-clear="src" hidden aria-label="Clear found on">✕</button></span>
+  </div>
+  <div class="mback" id="mback"></div>
+  <div class="mp" id="mp-subj" role="dialog" aria-label="Subject"><div class="mph"><b>Subject</b><button type="button" class="mdone">Done</button></div><div class="row list" id="subjRow"></div><div class="mpf"><button type="button" class="mshow">Show apps</button></div></div>
+  <div class="mp" id="mp-typ" role="dialog" aria-label="Type"><div class="mph"><b>Type</b><button type="button" class="mdone">Done</button></div><div class="row list" id="typeRow"></div><div class="mpf"><button type="button" class="mshow">Show apps</button></div></div>
+  <div class="mp wide" id="mp-grade" role="dialog" aria-label="Grade"><div class="mph"><b>Grade</b><button type="button" class="mdone">Done</button></div><div class="row" id="gradeRow"></div><div class="mpf"><button type="button" class="mshow">Show apps</button></div></div>
+  <div class="mp wide" id="mp-tag" role="dialog" aria-label="Tags"><div class="mph"><b>Tags</b><button type="button" class="mdone">Done</button></div><input class="mfind" id="mfind" type="search" placeholder="Find a tag" aria-label="Find a tag" autocomplete="off"><div class="row" id="tagRow"></div><div class="mpf"><button type="button" class="mshow">Show apps</button></div></div>
+  <div class="mp" id="mp-src" role="dialog" aria-label="Found on"><div class="mph"><b>Found on</b><button type="button" class="mdone">Done</button></div><div class="row list" id="srcRow"></div><div class="mpf"><button type="button" class="mshow">Show apps</button></div></div>
+</div></section>
+
+<style>
+.res{padding-top:6px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rh h2{font-size:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--sc,var(--blue));border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.card[data-s=td]{--sc:#2f5d85}.card[data-s=th]{--sc:#c2621f}.card[data-s=bs]{--sc:#8f2d1f}.card[data-s=cm]{--sc:#5f7f4e}.card[data-s=ed]{--sc:#d9a03a}.card[data-s=cl]{--sc:#7a4a2a}
+.mini[data-s=td]{--sc:#2f5d85}.mini[data-s=th]{--sc:#c2621f}.mini[data-s=bs]{--sc:#8f2d1f}.mini[data-s=cm]{--sc:#5f7f4e}.mini[data-s=ed]{--sc:#d9a03a}.mini[data-s=cl]{--sc:#7a4a2a}.mini[data-s=ow]{--sc:#5b6b7b}
+.grp{margin-bottom:20px}
+.grp h3{font-size:20px;margin:0 0 8px}
+.grp h3 small{font:700 13px "Nunito Sans",sans-serif;color:var(--soft);margin-left:8px}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.mini{position:relative;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--sc,var(--blue));border-radius:10px;padding:8px 32px 8px 10px;display:flex;flex-direction:column;gap:2px}
+.mini a,.mini b{font-weight:800;color:var(--ink);text-decoration:none;line-height:1.25}
+.mini a:hover{text-decoration:underline}
+.mm{font-size:12.5px;color:var(--soft)}
+.mx{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--soft);cursor:pointer;font-weight:800;padding:2px 7px;border-radius:6px}
+.mx:hover{background:var(--chip)}
+.gb{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13.5px;color:var(--soft);font-weight:700}
+.mybar .gb button[aria-pressed=true]{background:var(--blue);color:var(--card);border-color:var(--blue)}.card[data-s=ow]{--sc:#5b6b7b}
+.card h3{font-size:21px}
+.card h3 a{color:inherit;text-decoration-color:var(--sc,var(--blue));text-underline-offset:3px}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.src{font-size:13px;color:var(--soft)}
+.src b{color:var(--ink);font-weight:800}
+.use-b{flex:none;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--orange);background:var(--card);color:var(--rasp2);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:800;cursor:pointer;min-height:32px}
+.use-b[aria-pressed=true]{background:var(--orange);color:#fff}
+.use-b span{font-weight:600;opacity:.85}
+.acts{display:flex;gap:6px;flex:none}
+.save-b{border:1.5px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;cursor:pointer;min-height:32px}
+.save-b[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:var(--card)}
+.mybar{display:none;gap:8px;flex-wrap:wrap;margin:-4px 0 14px}
+.mybar.on{display:flex}
+.mybar button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.mybar #phoneBtn{background:var(--orange);border-color:var(--orange);color:#fff;display:inline-flex;align-items:center;gap:6px}
+.mybar #phoneBtn svg{width:15px;height:15px}
+.phone{display:none;background:var(--card);border:1.5px solid var(--line);border-top:4px solid var(--orange);border-radius:14px;padding:18px;margin:0 0 18px}
+.phone.on{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}
+body:not([data-view=mine]) .phone{display:none}
+.phone h3{font-size:24px;margin-bottom:6px}.phone ol{margin:6px 0 12px;padding-left:1.2em}.phone li{margin-bottom:6px}
+.qr{background:#fff;border-radius:12px;padding:8px;display:grid;place-items:center;color:#5b6b7b;font-size:13px;text-align:center;min-height:120px}
+.qr svg{width:100%;height:auto;display:block}
+.plink{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.plink input{flex:1 1 220px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;background:var(--bg);color:var(--soft)}
+.plink button,.plink a{border:0;border-radius:10px;background:var(--blue);color:var(--card);font-weight:800;padding:8px 14px;cursor:pointer;min-height:40px;text-decoration:none;display:inline-flex;align-items:center}
+@media(max-width:600px){.phone.on{grid-template-columns:minmax(0,1fr)}.qr{max-width:230px}}
+.desc{margin:0;font-size:15px}
+.desc.miss{color:var(--soft);font-style:italic}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.t{display:inline-flex;border-radius:999px;overflow:hidden;background:var(--chip);font-size:13px}
+.t button{border:0;background:none;cursor:pointer;padding:5px 9px;min-height:32px}
+.t .tv{border-left:1.5px solid var(--bg);font-weight:800;color:var(--soft);padding:5px 8px}
+.t.on{background:var(--orangebg)}.t.on .tv{color:var(--rasp2)}
+.t.hit{outline:2px solid var(--blue)}
+.add{display:flex;gap:6px;margin-top:4px}
+.add input{flex:1;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;font-size:16px;background:var(--bg)}
+.add button{border:0;border-radius:10px;background:var(--blue);color:var(--card);font-weight:700;padding:0 12px;cursor:pointer}
+.empty{padding:40px 20px;text-align:center;border:2px dashed var(--line);border-radius:18px;color:var(--soft)}
+.flash{min-height:20px;font-size:13.5px;color:var(--rasp2);font-weight:700}
+#flash{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;min-height:0;background:#24313f;color:#fff;border-radius:12px;padding:10px 16px;width:max-content;max-width:min(92vw,520px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+#flash:empty{display:none}
+.sec{font-size:11.5px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:.4px;margin-top:2px}
+.cat,.facts{display:flex;flex-wrap:wrap;gap:6px}
+.cc{font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--chip);color:var(--soft);border:0}
+button.cc{cursor:pointer}
+.fk{font-size:12.5px;font-weight:700;border-radius:8px;padding:3px 9px;background:var(--bluebg);color:var(--blue)}
+.fk.unk{background:transparent;border:1px dashed var(--line);color:var(--soft);font-weight:600}
+.t .tx{border-left:1.5px solid var(--bg);color:var(--rasp2);font-weight:800;padding:5px 8px}
+.useline{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.useline .cnt{font-size:13.5px;line-height:1.35}.useline .cnt b{font-size:15px}
+.ask{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px}
+.ask .hw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ask button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:32px}
+.ask button[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:var(--card)}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--soft)}
+.rep{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0;white-space:nowrap}
+</style>
+<main class="band res"><div class="wrap">
+  <div class="rh"><h2 id="rtitle">All apps</h2><span class="note" id="dbnote">Connecting to shared votes…</span></div>
+  <div class="mybar" id="mybar"><button type="button" id="allBtn">← All apps</button><button type="button" id="launchBtn">Phone view</button><button type="button" id="phoneBtn" aria-expanded="false" aria-controls="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="18" r="1.3" fill="currentColor"/></svg>Put on my phone</button><button type="button" id="copyBtn">Copy my list</button><span class="gb">Group by <button type="button" data-group="tag" aria-pressed="true">#hashtag</button><button type="button" data-group="subj" aria-pressed="false">Subject</button><button type="button" data-group="typ" aria-pressed="false">Type</button></span></div>
+  <div class="phone" id="phone"></div>
+  <div class="flash" id="flash" aria-live="polite"></div>
+  <div class="grid" id="grid"></div>
+</div></main>
+<datalist id="taglist"></datalist>
+<style>
+#ac{position:fixed;z-index:50;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(20,30,40,.18);padding:6px;max-height:min(360px,60vh);overflow-y:auto;display:none}
+#ac.on{display:block}
+#ac .h{font-size:12px;font-weight:800;color:var(--soft);padding:6px 10px 4px}
+#ac .o{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:40px}
+#ac .o[aria-selected=true]{background:var(--bluebg)}
+#ac .o b{color:var(--blue)}
+#ac .o small{color:var(--soft);white-space:nowrap}
+#ac .o .via{color:var(--soft);font-size:13px}
+#ac .k{font-size:12px;color:var(--soft);padding:6px 10px 2px;border-top:1px solid var(--line);margin-top:4px}
+</style>
+<div id="ac" role="listbox" aria-label="Tag suggestions"></div>
+<dialog class="spk" id="spk" aria-labelledby="spkH">
+  <div class="spkh"><h2 id="spkH">Add a standard</h2><button type="button" class="spkx" data-pk="close" aria-label="Close">✕</button></div>
+  <p class="spkfor" id="spkFor"></p>
+  <div class="spkb" id="spkBody"></div>
+  <div class="spkf"><div id="spkSel" aria-live="polite"></div><button type="button" class="go" id="spkAdd" disabled>Add</button></div>
+</dialog>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.panel h2{font-size:26px;margin-bottom:6px}
+.f{display:grid;gap:12px;margin-top:12px}
+.f label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.f input,.f textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;font-weight:400;background:var(--bg)}
+.go{border:0;border-radius:12px;background:var(--slate);color:#fff;font-weight:800;padding:12px 16px;cursor:pointer;min-height:44px;justify-self:start}
+.how ol{padding-left:1.2em;margin:8px 0 0}.how li{margin-bottom:8px}
+.ai{display:none}
+.prop{border-top:1.5px solid var(--line);padding:10px 0;display:grid;gap:4px}
+.prop .a{display:flex;gap:8px;flex-wrap:wrap}
+.prop button{border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;cursor:pointer;font-weight:700}
+.prop button.ok{background:var(--blue);border-color:var(--blue);color:var(--card)}
+footer{padding-bottom:40px}
+</style>
+<style>
+#howto .wrap{max-width:900px}
+.hh{font-size:clamp(30px,4vw,42px);margin-bottom:8px}
+.lede{font-size:18px;color:var(--soft);margin:0 0 26px;max-width:60ch}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.jump a{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--k);border-radius:14px;padding:20px;margin-bottom:16px}
+.step .n{width:44px;height:44px;border-radius:12px;background:var(--k);color:#fff;display:grid;place-items:center;font:22px "Lilita One",sans-serif}
+.step h3{font-size:24px;margin-bottom:6px}
+.step p{margin:0 0 10px}.step ul{margin:0 0 10px;padding-left:1.2em}.step li{margin-bottom:5px}
+.demo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:12px;margin:6px 0 10px;font-size:14px}
+.demo .fake{background:#fff;color:#1d2733;border:1px solid var(--line);border-radius:10px;padding:7px 12px;flex:1 1 220px;display:flex;gap:6px;align-items:center}
+.demo .fake{flex-wrap:wrap}.demo .sel,.demo .t,.demo .use-b{white-space:nowrap}
+.demo .arrow{color:var(--soft);font-weight:800}
+.tipline{font-size:14px;color:var(--soft);margin:0}
+.tipline b{color:var(--ink)}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="howto"><div class="wrap">
+  <h2 class="hh">How to use SweetSuite</h2>
+  <p class="lede">SweetSuite collects free classroom apps from all over the web. Every app is filed by subject, type and grade, teachers add #hashtags, and one tap of #i-use-it! shows which apps teachers really use.</p>
+  <nav class="jump" aria-label="On this page"><a href="#how-to" data-go="h1">Search</a><a href="#how-to" data-go="h2">Suggest tags</a><a href="#how-to" data-go="h3">#i-use-it!</a><a href="#how-to" data-go="h4">My SweetSuite</a><a href="#how-to" data-go="h5">Add an app</a></nav>
+
+  <article class="step" id="h1" style="--k:#2f5d85"><div class="n">1</div><div>
+    <h3>Search with #hashtags</h3>
+    <p>Type plain words to search names and descriptions. Type a word that starts with <b>#</b> and press <b>Enter</b> to filter by that tag.</p>
+    <div class="demo"><span class="fake">🔍 <span class="sel">#grade-3-5 ✕</span><span class="sel">#fractions ✕</span> donut</span><span class="arrow">→</span><span>only apps with <b>both</b> tags that mention "donut"</span></div>
+    <ul>
+      <li><b>Use the menu buttons</b> under Standards: <b>Subject</b>, <b>Type</b>, <b>Grade</b>, <b>Tags</b> and <b>Found on</b>. Tap one to open it, then pick. On a phone the menu slides up from the bottom. A button turns blue while it's filtering; tap its <b>✕</b> to clear it.</li>
+      <li><b>Pick several at once:</b> hold <b>Ctrl</b> (<b>⌘</b> on a Mac) as you click inside a menu, and the menu stays open while you choose. On a phone or tablet, each tap adds another pick. In Subject, Type, Grade and Found on, apps that match <b>any</b> of your picks show, so Grade 3 + Grade 4 shows both. In Tags, apps must have <b>every</b> tag you pick. Picks in different menus narrow together.</li>
+      <li><b>Tap any tag</b> on a card to add it to your search. Tap it again (or its ✕ in the search bar) to remove it.</li>
+      <li><b>Let it finish your tag:</b> as you type after #, a list shows the tags you most likely mean, even for "3rd grade", "sped" or a small typo. Press <b>Enter</b> or <b>Tab</b> to add the top one, or use ↑ ↓.</li>
+      <li><b>Stack tags</b> to narrow down: each tag you add must match.</li>
+      <li><b>Subject</b> and <b>Type</b> are the catalog: every app is filed under one of each, like a library shelf. Subjects also have areas, such as Science › Chemistry or Social studies › Geography, listed under each subject in the menu.</li>
+      <li><b>Standards</b> narrow by Common Core math (K–8 by grade, then high school by course area such as Algebra or Geometry), NGSS science (K–5), or the C3 Framework for social studies (K–12): pick a set, then tap a grade, a domain and a cluster or topic. In C3 you tap a grade band, then civics, economics, geography or history, then a topic: <b>Grades 6–8 › History › Perspectives</b> finds history simulations like Mission US, and <b>Grades 3–5</b> holds The Oregon Trail. Tap the path above the boxes to back up. Dashed boxes are gaps where no app exists yet. Tap a code on any card to jump to it.</li>
+      <li><b>Confirm standards:</b> beside each code on a card, tap <b>✓</b> if it fits or <b>✗</b> if it doesn't. A starter code is dropped once it has two more ✗ than ✓. To add one that's missing, tap <b>+ Add standard</b> on the card: pick a set, then narrow by grade, domain and cluster or topic, pick the exact standard, and tap <b>Add</b>. You can add as many as fit.</li>
+      <li><b>Found on</b> limits results to one site, such as teacher.dev or Teacher Hive.</li>
+      <li>Old spellings still work: a search for <b>#3rdgrade</b> finds apps tagged <b>#grade-3</b> once tags are merged.</li>
+    </ul>
+    <p class="tipline"><b>Tip:</b> the <b>Tags</b> menu has its own search box, so you can find any tag in use.</p>
+  </div></article>
+
+  <article class="step" id="h2" style="--k:#5f7f4e"><div class="n">2</div><div>
+    <h3>Suggest #hashtags</h3>
+    <p>If an app is missing a tag you'd look for, add it. Use the <b>Add a tag</b> box at the bottom of any card.</p>
+    <div class="demo"><span class="fake">#indoor-recess</span><span class="sel">Add</span><span class="arrow">→</span><span class="t on"><button tabindex="-1">#indoor-recess</button><button class="tx" tabindex="-1">✕</button></span></div>
+    <ul>
+      <li>As you type, SweetSuite suggests tags that already exist. <b>Pick one when it fits</b>: it keeps the tag list tidy.</li>
+      <li>Hashtags describe <b>what an app is</b>, not how good it is. Tap <b>✕</b> on a tag you added to take it back.</li>
+      <li>Good tags describe the app: the skill (<b>#place-value</b>), how you use it (<b>#sub-plans</b>, <b>#projector</b>), or who it serves (<b>#aac</b>). Add the most specific tag you can: #rounding is enough, because SweetSuite fills in #base-ten and #math above it. Skip type words like #printable or #simulation.</li>
+      <li><b>Tags form a tree</b>, shaped like Common Core, NGSS and C3: subject › domain › skill, such as <b>#math › #base-ten › #rounding</b> or <b>#social-studies › #history › #us-history › #civil-rights</b>. The Subject menu shows the same tree. Standards codes add grades: 3.NBT.A.1 adds #grade-3 and #grade-3-5, and D2.Civ.2.6-8 adds #middle-school. Domains that belong to one band add it too, so #algebra adds #middle-school. Filled-in tags have a dashed outline; tap <b>✗</b> on one that doesn't fit, and two ✗ votes remove it.</li>
+      <li>Tags use lowercase letters, numbers and dashes. Spaces become dashes automatically.</li>
+      <li><b>Never use student names</b> or other student information in a tag.</li>
+    </ul>
+    <p class="tipline"><b>Behind the scenes:</b> the catalog owner merges look-alike tags (#third-grade, #3rdgrade → #grade-3) and hides anything personal.</p>
+  </div></article>
+
+  <article class="step" id="h3" style="--k:#c2621f"><div class="n">3</div><div>
+    <h3>Tap #i-use-it! when you really use an app</h3>
+    <p>SweetSuite has one rating, and it takes one tap. No stars, no scores.</p>
+    <div class="demo"><span class="use-b" aria-pressed="true">✓ #i-use-it!</span><span class="arrow">→</span><span><b>143</b> teachers use this · 32 this semester</span></div>
+    <ul>
+      <li><b>Tap #i-use-it!</b> only for apps you use with students. Tap again to take it back.</li>
+      <li>Apps with the most #i-use-it! taps rise to the top of every search. Tap <b>#i-use-it!</b> in the Tags row to see only apps other teachers use.</li>
+      <li>After you tap, one <b>optional</b> question asks how you use it: whole class, small group, independent practice or homework. Answers build the "Most used for" line on each card.</li>
+      <li>It also offers <b>+ Add standards</b>, so after you've used an app you can come back and record which standards it helped you teach. Every card has the same button beside its Standards list, and so does every app on your My SweetSuite shelf.</li>
+      <li>Taps fade after a year. If you still use an app next year, tap it again.</li>
+      <li>Something broken or unsafe? Use <b>Report a problem</b> at the bottom of the card. Reports go to the catalog owner and never count against the app.</li>
+      <li>No account needed: anyone can browse, tap and tag. SweetSuite remembers your taps in this browser, so use the same browser to take one back.</li>
+    </ul>
+    <p class="tipline"><b>Checked facts</b> (free, no ads, open code, login and data) come from the catalog team, not from votes, so you can rely on them when choosing apps for students.</p>
+  </div></article>
+
+  <article class="step" id="h4" style="--k:#8f2d1f"><div class="n">4</div><div>
+    <h3>Build My SweetSuite</h3>
+    <p>My SweetSuite is your own shelf of the apps you keep coming back to. Nobody else can see it.</p>
+    <div class="demo"><span class="save-b" aria-pressed="true">★ Saved</span><span class="arrow">→</span><span class="mybtn" style="cursor:default">★ My SweetSuite <b>3</b></span></div>
+    <ul>
+      <li>Tap <b>☆ Save</b> on any card to add it. Tapping <b>#i-use-it!</b> saves it too.</li>
+      <li>Open your shelf any time with the orange <b>★ My SweetSuite</b> button at the top of every page. The number shows how many apps you've saved.</li>
+      <li><b>Copy my list</b> copies every app's name and link to share with your team or paste into a newsletter.</li>
+      <li>Bookmark your shelf: its address ends in <b>#my-sweetsuite</b>.</li>
+      <li><b>Put on my phone</b> shows a code to scan. Add that page to your phone's home screen, and every saved app becomes an icon you can tap.</li>
+      <li><b>Phone view</b> opens just your saved apps as big tappable icons, with none of the rest of the site. Its address ends in <b>#my-apps</b>. To carry your list to your phone or tablet, use <b>Put on my phone</b>.</li>
+      <li>Your shelf is kept in this browser, so nobody else sees it. <b>Put on my phone</b> carries it to another device.</li>
+    </ul>
+  </div></article>
+
+  <article class="step" id="h5" style="--k:#d9a03a"><div class="n">5</div><div>
+    <h3>Add an app you love</h3>
+    <p>Found a great free app on someone's site, or built one yourself? Tap <b>+ Add an app</b> at the top of any page. Give it a name, a link that starts with https://, one sentence about what it does, and a few tags. SweetSuite always links to the app where it lives, so its maker gets the visit. Tap <b>+ Add standard</b> to attach the standards it addresses; you don't need to know the codes, and you can add several.</p>
+  </div></article>
+  <button class="go" type="button" id="backBtn">Start browsing apps</button>
+</div></section>
+
+<section class="band subs"><div class="wrap two">
+  <div class="panel">
+    <button type="button" class="back" data-goall="1">← Back to all apps</button>
+    <h2>Add an app you love</h2>
+    <p class="note">It can be your own or someone else's: anything free that runs in a browser. Never include student names or information.</p>
+    <form class="f" id="subForm">
+      <label>App name<input id="sT" required maxlength="60"></label>
+      <label>Link (https://…)<input id="sU" required type="url" maxlength="300" placeholder="https://"></label>
+      <label>What it does, in one sentence<textarea id="sD" required maxlength="200" rows="2"></textarea></label>
+      <label>Where it lives or who made it<input id="sS" maxlength="60" placeholder="e.g. my GitHub site, Teacher Hive, Ms. Lee"></label>
+      <label>Tags (space or comma between them)<input id="sG" maxlength="160" placeholder="#grade-3 #fractions #projector"></label>
+      <div class="fstd"><span class="flbl">Standards it addresses (optional)</span><span class="note">Not sure of the code? Tap Add standard and narrow it down by grade and topic, the same way you filter apps.</span><div class="pchips" id="sCList"></div><button type="button" class="pkb" id="sCBtn" data-pick="form">+ Add standard</button></div>
+      <button class="go" type="submit">Add to SweetSuite</button>
+      <div class="flash" id="subMsg" aria-live="polite"></div>
+    </form>
+  </div>
+  <div>
+    <div class="panel how">
+      <h2>How tagging works</h2>
+      <ol>
+        <li><b>Tap #i-use-it!</b> on apps you really use with students. It's the only rating.</li>
+        <li><b>Add your own tag</b> when one is missing: the grade, the skill, how you use it (#indoor-recess, #sub-plans).</li>
+        <li><b>Tap a tag's name</b> to see every app that shares it, from every site.</li>
+        <li><b>Tag cleanup:</b> the catalog owner merges look-alike tags (#3rdgrade, #third-grade → #grade-3) and hides anything personal.</li>
+      </ol>
+    </div>
+    <div class="panel ai" id="aiPanel" style="margin-top:18px">
+      <h2>Tag cleanup</h2>
+      <p class="note">Only catalog owners see this panel. Changes show for every visitor.</p>
+      <form class="f" id="mergeForm"><label>Merge these tags (space between them)<input id="mFrom" placeholder="#3rdgrade #third-grade" autocomplete="off"></label><label>Into this tag<input id="mTo" placeholder="#grade-3" autocomplete="off"></label><button class="go" type="submit">Merge</button></form>
+      <form class="f" id="hideForm"><label>Hide a tag (personal, unkind or off-topic)<input id="hTag" placeholder="#tag" autocomplete="off"></label><button class="go" type="submit">Hide</button></form>
+      <div class="flash" id="aiMsg" aria-live="polite"></div>
+      <div id="aiOut"></div>
+      <h2 style="margin-top:18px;font-size:22px">Problem reports</h2>
+      <div id="repOut" class="note">None yet.</div>
+    </div>
+  </div>
+</div></section>
+<footer class="band" style="padding-top:0"><div class="wrap note">SweetSuite links to apps where they live and sends visitors to their makers. Listings from teacher.dev, Teacher Hive, classic libraries (PhET, NCTM Illuminations, the Internet Archive), education sites (iCivics, Mission US, Gapminder) and indie makers link to their public pages; descriptions are short summaries. Prototype by Aaron Atwood-Blaine. <span id="voterId" style="display:block;margin-top:6px;font-size:11.5px;opacity:.7"></span></div></footer>
+
+<style>
+#launch{display:none}
+body[data-view=apps]{background:#1b2531}
+body[data-view=apps]>*:not(#launch){display:none!important}
+body[data-view=apps] #launch{display:block;min-height:100vh;min-height:100dvh;color:#e6ebf0;background:radial-gradient(120% 60% at 50% 0%,#2c3d50 0%,#1b2531 65%);padding:20px 16px 32px}
+.lw{max-width:780px;margin:0 auto}
+.lh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.lh svg{width:30px;height:30px;flex:none}
+.lh h2{font-size:27px;color:#fff;margin-right:auto}
+.lh span{font-size:13px;color:#9fb1c3;font-weight:700}
+.lstrip{height:4px;border-radius:4px;background:linear-gradient(90deg,#8f2d1f 0 22%,#c2621f 22% 44%,#d9a03a 44% 58%,#5f7f4e 58% 72%,#2f5d85 72% 100%);margin-bottom:18px}
+.lq{width:100%;border:0;border-radius:12px;padding:11px 14px;font-size:16px;background:#2a3846;color:#fff;margin-bottom:6px}
+.lq::placeholder{color:#9fb1c3}
+.lg h3{font:800 13px "Nunito Sans",sans-serif;color:#9fb1c3;margin:16px 2px 10px}
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:20px 8px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:#e6ebf0;-webkit-tap-highlight-color:transparent;padding:4px 2px;border-radius:14px}
+.ic i{width:64px;height:64px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,0) 55%),var(--sc,#2f5d85);display:grid;place-items:center;font:normal 25px "Lilita One",sans-serif;color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 -3px 0 rgba(0,0,0,.2);transition:transform .12s}
+.ic:active i{transform:scale(.92)}
+.ic span{font-size:13px;font-weight:700;line-height:1.2;text-align:center;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
+.ic[data-s=td]{--sc:#2f5d85}.ic[data-s=th]{--sc:#c2621f}.ic[data-s=bs]{--sc:#8f2d1f}.ic[data-s=cm]{--sc:#5f7f4e}.ic[data-s=ed]{--sc:#c48a22}.ic[data-s=cl]{--sc:#7a4a2a}.ic[data-s=ow]{--sc:#5b6b7b}
+@media(min-width:700px){.icons{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:26px 12px}.ic i{width:84px;height:84px;border-radius:21px;font-size:33px}.ic span{font-size:14px}}
+.lempty{border:2px dashed #3b4b5c;border-radius:16px;padding:34px 18px;text-align:center;color:#9fb1c3}
+.lempty b{color:#fff}
+.lfoot{margin-top:32px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:#9fb1c3}
+.lfoot button{background:none;border:1.5px solid #3b4b5c;color:#e6ebf0;border-radius:10px;padding:8px 13px;font-weight:700;cursor:pointer;min-height:44px}
+</style>
+<section id="launch" aria-label="My SweetSuite apps"><div class="lw">
+  <div class="lh"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="3" fill="#c2621f"/><rect x="19" y="2" width="13" height="13" rx="3" fill="#8f2d1f"/><rect x="2" y="19" width="13" height="13" rx="3" fill="#2f5d85"/><rect x="19" y="19" width="13" height="13" rx="3" fill="#d9a03a"/></svg><h2>My SweetSuite</h2><span id="lN"></span></div>
+  <div class="lstrip"></div>
+  <input class="lq" id="lq" type="search" placeholder="Find a saved app" aria-label="Find a saved app" autocomplete="off" hidden>
+  <div id="lout"></div>
+  <div class="lfoot"><span id="lsync"></span><button type="button" id="ledit">Edit my list</button></div>
+</div></section>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+{
+const SRC={td:["teacher.dev","https://www.teacher.dev/apps"],th:["Teacher Hive",""],bs:["A Bespoke Suite of Apps",""],cl:["Classic libraries",""],ed:["Education sites",""],ow:["Indie makers",""],cm:["Added by a teacher",""]};
+const BS="https://mrab-asdk12.github.io/classroom-apps/";
+const PHONE=BS+"my-sweetsuite/";let phoneOn=false;
+const RAW=[
+["shy-safari","Shy Safari","Animals come out when the class is quiet and run off when it gets loud.","td","","classroom-management noise-level projector k-2"],
+["math-figures","Math Figures","Make grids, number lines and other math figures for tests.","td","","math printable test-making teacher-tool"],
+["chem-figures","Chemistry Figures","Printable chemistry figures.","td","","chemistry printable high-school"],
+["morphology-mash","Morphology Mash","Build and break apart words from prefixes, bases and suffixes you choose.","td","","morphology word-study grade-3-5"],
+["first-then","First / Then","A visual board showing what comes first and what comes next.","td","","special-ed visual-schedule k-2"],
+["happy-hallways","Happy Hallways","Hall pass tracker: students tap their name going out and coming back.","td","","hall-pass classroom-management middle-school"],
+["class-gauntlet","Class Gauntlet","Whole-class review game, one student against the class, and nobody is eliminated.","td","","review-game whole-class projector"],
+["physics-figures","Physics Figures","Printable physics figures.","td","","physics printable high-school"],
+["growing-reader","Growing Reader","Tracks reading fluency in words per minute over time.","td","","reading fluency progress-monitoring"],
+["bio-figures","Biology Figures","","td","","biology printable"],
+["forensic-sim","Forensic Simulator","Collect and package crime-scene evidence, then see whether it holds up in transport.","td","","forensics simulation high-school"],
+["clock-literacy","Clock Literacy","Match analog clock faces to written times at levels you choose.","td","","telling-time k-2"],
+["vocab-sleuth","Vocab Sleuth","Wordle-style vocabulary game for grades 1 to 8.","td","","vocabulary word-game grade-3-5 middle-school"],
+["test-parrot","Test Parrot","Build question banks, assemble tests and export answer keys.","td","","test-making teacher-tool printable"],
+["on-task-otter","On-task Otter","Work timer and noise meter; the class earns stars to decorate its otter.","td","","timer noise-level classroom-management"],
+["class-grocery","Class Grocery","Grocery shopping simulation with price comparison, coupons and sales tax.","td","","money life-skills real-world-math"],
+["math-facts","Math Facts Drill","Practice for math facts.","td","","math-facts fluency grade-3-5"],
+["rounding-lines","Rounding with Number Lines","Guided rounding on number lines.","td","","rounding number-line grade-3-5"],
+["geo-solids","Geometric Solids","Visualizes surface area and volume of 3D solids.","td","","geometry volume middle-school"],
+["iep-behavior","IEP Behavior Tracker","Records behavior observations in kindergarten classrooms.","td","","special-ed behavior data-collection k-2"],
+["participation-gb","Participation Grade Book","Themed participation tracker built on Google Sheets.","td","","participation google-sheets teacher-tool"],
+["picture-practice","Picture Practice","Picture-based multiple choice for nonverbal students and AAC users.","td","","aac special-ed"],
+["label-lunch","Label Your Lunch","Build a meal and see its nutrition label calculated.","td","","nutrition health life-skills"],
+["algebra-tiles","Algebra Tiles","Multiply or factor polynomials with virtual tiles, shared by link.","td","","algebra manipulatives high-school"],
+["clef-coach","Clef Coach","Note and fingering practice builder for string teachers.","td","","music orchestra"],
+["group-readers","Group Readers","Sorts students into book clubs by the books they want to read.","td","","book-clubs grouping reading"],
+["live-thermo","Live Thermometer","A city's current temperature, for teaching the number line.","td","","number-line negative-numbers weather"],
+["sound-lab","Everyday Sound Lab","Helps deaf and hard-of-hearing students identify everyday sounds.","td","","deaf-hoh special-ed listening"],
+["balancing-chem","Balancing Chemistry","","td","","chemistry equations high-school"],
+["print-flash","Print Flashcards","","td","","flashcards printable"],
+["symmetry","Symmetry Practice","","td","","symmetry geometry"],
+["fun-worksheets","Fun Worksheets","","td","","printable worksheets"],
+["rounding-rodeo","Rounding Rodeo","Rounding practice on a number line or step by step.","td","","rounding grade-3-5"],
+["timeline-builder","Timeline Builder","","td","","timelines history"],
+["connect-cards","Connect the Cards","Flip two cards and explain how they connect.","td","","discussion critical-thinking"],
+["class-cork","Class Cork","Class message board where students post and reply with a room code.","td","","discussion message-board"],
+["digit-drills","Digit Drills","Long division and multiplication, one digit at a time.","td","","long-division multiplication grade-3-5"],
+["map-the-date","Map the Date","Places U.S. states and territories on a map for any date since 1763.","td","","us-history geography maps"],
+["choice-board","Choice Board","Students choose a reinforcer to work toward.","td","","special-ed reinforcement behavior"],
+["visual-timetable","Visual Timetable","Visual schedules for communicating the day's plan.","td","","visual-schedule special-ed"],
+["class-jobs","Classroom Jobs","Fairly assigns weekly classroom jobs.","td","","classroom-jobs classroom-management"],
+["type-along","Type Along","Turns word or picture lists into a typing game, shared by link.","td","","typing spelling"],
+["unlock-lesson","Unlock the Lesson","","td","","needs-tags"],
+["passage-proof","Passage Proof","Proofreading activity from any passage, with an answer key.","td","","proofreading grammar writing"],
+["coffee-cart","School Coffee Cart","","td","","life-skills"],
+["sped-scheduler","Special Ed Scheduler","Scheduling for speech-language pathologists.","td","","slp scheduling teacher-tool"],
+["number-disks","Number Disks","Place value disks that show regrouping in addition and subtraction.","td","","place-value manipulatives grade-3-5"],
+["pick-the-page","Pick the Page","Create and read branching stories.","td","","creative-writing reading"],
+["shift-sim","Shift Simulator","Practice clocking in and out of work.","td","","life-skills vocational"],
+["pv-blocks","Place Value Blocks","Digital base-ten blocks for place value and regrouping.","td","","place-value manipulatives k-2"],
+["count-change","Count The Change","Money counting practice with bill and coin pictures.","td","","money counting-coins k-2"],
+["token-board","Token Board","Digital token board.","td","","special-ed reinforcement behavior"],
+["driving-diagrams","Driving Diagrams","Top-down intersection diagrams to share as an image or link.","td","","drivers-ed high-school"],
+["perspective-draw","Perspective Draw","One- and two-point perspective drawing tools.","td","","art drawing"],
+["speech-flash","Speech Flashcards","Articulation flashcards by sound and word position.","td","","slp articulation"],
+["fraction-fun","Fraction Fun","Find fractions of a number by sharing a donut into equal groups.","td","","fractions grade-3-5"],
+["econ-figures","Econ Figures","Printable economics graphs.","td","","economics printable high-school"],
+["timer-toolbox","Timer Toolbox","Projector pie timer showing the segments of class time.","td","","timer projector classroom-management"],
+["tap-tally","Tap & Tally","Live participation counts with reports, kept on the laptop.","td","","participation data-collection"],
+["calc-cafe","Calculation Cafe","Café register for subtotal, sales tax, tip and change.","td","","money percent life-skills"],
+["groan-xmas","Twas the Groan Before Christmas","An advent calendar with a daily dad joke behind each door.","th","https://christmasgroan.apphive.us/","holiday brain-break","Brian Briggs"],
+["boardhub","BoardHub","Everyday teacher tools together in one browser tab.","th","https://boardhub.apphive.us/","teacher-tool timer projector","Tricia Louis"],
+["come-on-up","COME ON UP!","A retro game-show carnival with mini-games and grade-level challenges.","th","https://apphive.us/comeonup","review-game game-show","Brian Briggs"],
+["lab-safety-csi","Lab Safety CSI","Sort safe and hazardous lab behaviors on a cartoon map, then write a safety report.","th","https://apphive.us/labsafetycsi","lab-safety science middle-school","Kim Watson"],
+["sandscape","Sandscape","A falling-sand art toy with textured and pure color modes.","th","https://apphive.us/sandscape","brain-break art","Mike Davola"],
+["email-master","Email Master","Inbox simulation for email etiquette, phishing and CC/BCC.","th","https://apphive.us/email-master","digital-citizenship email middle-school","Nick Pascarella"],
+["spelling-check-in","Spelling Check-In","Students type the words they missed on a spelling diagnostic; it sorts errors into word-study groups.","bs",BS+"spelling-check-in/","spelling diagnostic word-study grade-3-5","Aaron Atwood-Blaine"],
+["spelling-studio","Spelling Studio (case study)","How a leveled spelling-missions homework game was built for one class.","bs",BS+"spelling-studio-story/","spelling homework build-story","Aaron Atwood-Blaine"],
+["math-check-in","Math Check-In","One question per page plus a confidence rating, to spot shaky skills and misconceptions.","bs",BS+"math-check-in/","diagnostic math gifted","Aaron Atwood-Blaine"],
+["job-wheel","Class Job Wheel","A projected spinner that gives everyone a job before anyone gets a second.","bs",BS+"job-wheel/","classroom-jobs projector classroom-management","Aaron Atwood-Blaine"],
+["behavior-log","PBIS & Behavior Log","One-tap PBIS acknowledgments plus infraction logging, tracking the 5:1 positive ratio.","bs",BS+"behavior-log/","pbis behavior data-collection teacher-tool","Aaron Atwood-Blaine"],
+["jeopardy-algebra","Math Jeopardy: Early Algebra","Team review board with explanations, live scoring and an answer key.","bs",BS+"jeopardy/early-algebra/","review-game algebra middle-school","Aaron Atwood-Blaine"],
+["jeopardy-7th","Math Jeopardy: 7th Grade","Team review board with explanations, live scoring and an answer key.","bs",BS+"jeopardy/7th-grade/","review-game middle-school","Aaron Atwood-Blaine"],
+["plus30","The +30 Button","A big button that plays a random 30-second preview from a kids' album.","bs",BS+"plus30/","brain-break music transitions","Aaron Atwood-Blaine"],
+["clip-shelf","Clip Shelf","Browser extension that saves Instagram posts and reels into tagged boards.","bs",BS+"clip-shelf/","teacher-tool browser-extension","Aaron Atwood-Blaine"],
+["phet-fractions","Fractions Intro","Build fractions with pies, bars and number lines, then match equal amounts.","cl","https://phet.colorado.edu/en/simulations/fractions-intro","fractions simulation grade-3-5","PhET, CU Boulder"],
+["phet-atom","Build an Atom","Add protons, neutrons and electrons and watch the element, charge and mass change.","cl","https://phet.colorado.edu/en/simulations/build-an-atom","chemistry simulation middle-school","PhET, CU Boulder"],
+["polypad","Polypad","A virtual manipulatives canvas: fraction bars, algebra tiles, pattern blocks, number lines and more.","ed","https://polypad.amplify.com/","manipulatives fractions geometry k-5","Amplify"],
+["desmos-sci","Desmos Scientific Calculator","A clean scientific calculator that runs in any browser.","ed","https://www.desmos.com/scientific","math calculator middle-school high-school","Desmos"],
+["geogebra","GeoGebra Classic","Graphing, geometry and algebra in one free workspace.","ed","https://www.geogebra.org/classic","geometry algebra graphing high-school","GeoGebra"],
+["song-maker","Song Maker","Compose a melody and beat on a simple grid, then share it by link.","ed","https://musiclab.chromeexperiments.com/Song-Maker/","music composing k-5","Chrome Music Lab"],
+["nasa-eyes","Eyes on the Solar System","Fly through a 3D model of the solar system with real spacecraft positions.","ed","https://eyes.nasa.gov/apps/solar-system/","science space simulation middle-school high-school","NASA JPL"],
+["excalidraw","Excalidraw","A hand-drawn style whiteboard for quick diagrams on the projector.","ow","https://excalidraw.com/","whiteboard projector diagrams","Open source project"],
+["size-of-space","The Size of Space","Scroll from an astronaut to the largest known stars to feel the scale of space.","ow","https://neal.fun/size-of-space/","science space scale grade-3-5 middle-school","Neal Agarwal"],
+["spend-money","Spend Bill Gates' Money","Try to spend a fortune item by item: place value and big numbers in action.","ow","https://neal.fun/spend/","money place-value real-world-math","Neal Agarwal"],
+["phet-make-ten","Make a Ten","Add by building a ten first, using number cards and paper-style place value.","cl","https://phet.colorado.edu/en/simulations/make-a-ten","place-value addition simulation k-2","PhET, CU Boulder"],
+["phet-build-fraction","Build a Fraction","Build target fractions from shapes and numbers, level by level.","cl","https://phet.colorado.edu/en/simulations/build-a-fraction","fractions simulation grade-3-5","PhET, CU Boulder"],
+["phet-fractions-equality","Fractions: Equality","Find equivalent fractions by splitting and matching shapes.","cl","https://phet.colorado.edu/en/simulations/fractions-equality","fractions equivalent-fractions simulation grade-3-5","PhET, CU Boulder"],
+["phet-number-line-distance","Number Line: Distance","Explore distance and absolute value on horizontal and vertical number lines.","cl","https://phet.colorado.edu/en/simulations/number-line-distance","number-line negative-numbers simulation middle-school","PhET, CU Boulder"],
+["phet-equality-explorer","Equality Explorer","Keep a balance level while solving for an unknown.","cl","https://phet.colorado.edu/en/simulations/equality-explorer","algebra equations simulation middle-school","PhET, CU Boulder"],
+["phet-slope-intercept","Graphing Slope-Intercept","Drag lines and watch y = mx + b change with them.","cl","https://phet.colorado.edu/en/simulations/graphing-slope-intercept","algebra graphing simulation high-school","PhET, CU Boulder"],
+["phet-center-variability","Center and Variability","Kick soccer balls to build data sets and compare mean, median and spread.","cl","https://phet.colorado.edu/en/simulations/center-and-variability","math statistics simulation middle-school","PhET, CU Boulder"],
+["phet-density","Density","Drop blocks in water to see how mass and volume decide sink or float.","cl","https://phet.colorado.edu/en/simulations/density","physics density simulation middle-school","PhET, CU Boulder"],
+["phet-states-matter","States of Matter: Basics","Heat and cool atoms and molecules to see solids, liquids and gases.","cl","https://phet.colorado.edu/en/simulations/states-of-matter-basics","chemistry states-of-matter simulation middle-school","PhET, CU Boulder"],
+["phet-gravity-orbits","Gravity and Orbits","Move the sun, Earth and moon and watch how gravity shapes their paths.","cl","https://phet.colorado.edu/en/simulations/gravity-and-orbits","physics space simulation middle-school","PhET, CU Boulder"],
+["phet-greenhouse","Greenhouse Effect","Add greenhouse gases and clouds and watch the temperature respond.","cl","https://phet.colorado.edu/en/simulations/greenhouse-effect","science climate simulation middle-school high-school","PhET, CU Boulder"],
+["illum-fraction-game","Fraction Game","Move markers along fraction tracks to build sums and spot equivalents.","cl","https://www.nctm.org/Classroom-Resources/Illuminations/Interactives/Fraction-Game/","fractions game grade-3-5","NCTM Illuminations"],
+["oregon-trail","The Oregon Trail (1990)","The classic wagon-trail simulation: buy supplies, ford rivers, hunt and decide your way from Missouri to Oregon. Runs in an emulator right in the browser.","cl","https://archive.org/details/msdos_Oregon_Trail_The_1990","us-history westward-expansion history-sim simulation grade-3-5 middle-school","MECC, via the Internet Archive"],
+["mission-crown","Mission US: For Crown or Colony?","Play Nat Wheeler, a printer's apprentice in 1770 Boston, as tensions build toward revolution.","ed","https://www.mission-us.org/games/for-crown-or-colony/","us-history american-revolution history-sim middle-school","Mission US, WNET"],
+["mission-cheyenne","Mission US: A Cheyenne Odyssey","Play Little Fox, a Northern Cheyenne boy, as settlers, railroads and the army reshape life on the Plains after 1866.","ed","https://www.mission-us.org/games/a-cheyenne-odyssey/","us-history westward-expansion native-history history-sim middle-school","Mission US, WNET"],
+["mission-immigrants","Mission US: City of Immigrants","Play Lena, a young Jewish immigrant from Russia, on New York's Lower East Side in 1907.","ed","https://www.mission-us.org/games/city-of-immigrants/","us-history immigration history-sim middle-school","Mission US, WNET"],
+["mission-dust","Mission US: Up from the Dust","Keep a farm family going through the Dust Bowl and the Great Depression.","ed","https://www.mission-us.org/games/up-from-the-dust/","us-history great-depression history-sim middle-school","Mission US, WNET"],
+["mission-prisoner","Mission US: Prisoner in My Homeland","Live through the incarceration of Japanese Americans during World War II as a teenager sent to a camp.","ed","https://www.mission-us.org/games/prisoner-in-my-homeland/","us-history world-war-ii history-sim middle-school","Mission US, WNET"],
+["mission-civil-rights","Mission US: No Turning Back","Make the hard choices of the civil rights movement in the 1960s.","ed","https://www.mission-us.org/games/no-turning-back/","us-history civil-rights history-sim middle-school","Mission US, WNET"],
+["icivics-right","Do I Have a Right?","Run a law firm: decide whether clients have a constitutional right, then match them with the best lawyer.","ed","https://www.icivics.org/games/do-i-have-right","civics constitution game middle-school","iCivics"],
+["icivics-whitehouse","Win the White House","Run a presidential campaign: raise money, poll voters and argue the issues you care about.","ed","https://www.icivics.org/games/win-white-house","civics elections game middle-school high-school","iCivics"],
+["icivics-ratify","Race to Ratify","As a pamphleteer in 1787, sway public opinion for or against the new Constitution.","ed","https://www.icivics.org/games/race-ratify","civics constitution us-history game middle-school","iCivics"],
+["icivics-branches","Branches of Power","Control all three branches: set an agenda, pass bills, sign or veto them, and review laws in court.","ed","https://www.icivics.org/games/branches-power","civics government simulation middle-school","iCivics"],
+["icivics-exec","Executive Command","Serve a term as president: push an agenda through Congress and handle what comes up.","ed","https://www.icivics.org/games/executive-command","civics government simulation middle-school","iCivics"],
+["seterra","Seterra Geography","Map quizzes on countries, capitals, states and flags, at the level you choose.","ed","https://www.geoguessr.com/seterra","geography maps game grade-3-5 middle-school","GeoGuessr"],
+["dollar-street","Dollar Street","Photos of everyday life in homes around the world, sorted by family income.","ed","https://www.gapminder.org/dollar-street","geography economics global-studies middle-school high-school","Gapminder"],
+["spent","SPENT","Try to get through a month on a low-wage budget, one hard choice at a time.","ow","https://playspent.org/","economics personal-finance simulation high-school","Urban Ministries of Durham"]
+];
+const TDS={"chem-figures":"chemistry-figures","bio-figures":"biology-figures","forensic-sim":"forensic-simulator","rounding-lines":"rounding-with-number-lines","geo-solids":"geometric-solids","iep-behavior":"iep-behavior-tracker","participation-gb":"participation-tracker","label-lunch":"label-your-lunch","live-thermo":"live-thermometer","sound-lab":"everyday-sound-lab","balancing-chem":"balancing-chemistry","print-flash":"print-flashcards","symmetry":"symmetry-practice","connect-cards":"connect-the-cards","class-jobs":"classroom-jobs","unlock-lesson":"unlock-the-lesson","coffee-cart":"school-coffee-cart","sped-scheduler":"special-ed-scheduler","shift-sim":"shift-simulator","pv-blocks":"place-value-blocks","count-change":"count-the-change","speech-flash":"speech-flashcards","tap-tally":"tap-and-tally","calc-cafe":"calculation-cafe"};
+const tdUrl=id=>"https://www.teacher.dev/apps/"+(TDS[id]||id)+"/";
+const SEED=RAW.map(r=>({id:r[0],t:r[1],d:r[2],src:r[3],url:r[4]||(r[3]==="td"?tdUrl(r[0]):SRC[r[3]][1]),tags:r[5].split(" "),by:r[6]||""}));
+const SUBJ=[["Math",/^(math|fractions|algebra|geometry|rounding|place-value|money|percent|number-line|negative-numbers|long-division|multiplication|math-facts|volume|symmetry|counting-coins|real-world-math|telling-time)$/],["Literacy",/^(reading|fluency|vocabulary|word-study|morphology|spelling|proofreading|grammar|writing|creative-writing|book-clubs|typing|flashcards)$/],["Science",/^(science|chemistry|physics|biology|forensics|lab-safety|weather)$/],["Social studies",/^(us-history|history|history-sim|civics|government|westward-expansion|geography|maps|economics|timelines|digital-citizenship)$/],["Arts and music",/^(art|drawing|music|orchestra)$/],["Special education",/^(special-ed|aac|slp|articulation|deaf-hoh|visual-schedule|reinforcement)$/],["Life skills",/^(life-skills|vocational|nutrition|health|drivers-ed|email)$/]];
+const TYPE=[["Case study",/^(build-story)$/],["Classroom management",/^(classroom-management|hall-pass|classroom-jobs|timer|noise-level|transitions|behavior|pbis|participation|reinforcement|visual-schedule)$/],["Data and assessment",/^(data-collection|progress-monitoring|diagnostic|test-making)$/],["Game",/^(review-game|word-game|game-show|brain-break|typing|game)$/],["Printable",/^(printable|worksheets|flashcards)$/],["Simulation",/^(simulation|history-sim|manipulatives|life-skills|vocational)$/],["Teacher tool",/^(teacher-tool|scheduling|browser-extension|google-sheets)$/],["Student tool",/^(calculator|graphing|composing|whiteboard)$/]];
+const FACTS={td:["Free","No ads","Open code"],th:["Free","No ads","No student accounts"],bs:["Free","Open code"],cl:["Free","Runs in today's browsers"],ed:["Free"],ow:["Free"],cm:[]};
+const FX={"illum-fraction-game":["Runs in today's browsers"]};
+// Common Core math K-5: grade > domain > clusters (short paraphrased names; letters A, B, C, D in order)
+const DN={CC:"Counting and cardinality",OA:"Operations and algebraic thinking",NBT:"Number and operations in base ten",NF:"Fractions",MD:"Measurement and data",G:"Geometry"};
+const CCSS={K:{CC:["Number names and the count sequence","Count to tell how many","Compare numbers"],OA:["Addition as putting together, subtraction as taking apart"],NBT:["Numbers 11 to 19: start of place value"],MD:["Describe and compare measurable attributes","Sort objects and count each group"],G:["Identify and describe shapes","Analyze, compare and compose shapes"]},
+"1":{OA:["Addition and subtraction problems","Properties and the add-subtract link","Add and subtract within 20","Addition and subtraction equations"],NBT:["Extend the counting sequence","Understand place value","Add and subtract with place value"],MD:["Measure lengths","Tell and write time","Represent and interpret data"],G:["Reason with shapes and attributes"]},
+"2":{OA:["Addition and subtraction problems","Add and subtract within 20","Equal groups: groundwork for multiplication"],NBT:["Understand place value","Add and subtract with place value"],MD:["Measure and estimate lengths","Relate addition and subtraction to length","Time and money","Represent and interpret data"],G:["Reason with shapes and attributes"]},
+"3":{OA:["Multiplication and division problems","Properties of multiplication and division","Multiply and divide within 100","Four operations and arithmetic patterns"],NBT:["Multi-digit arithmetic with place value"],NF:["Fractions as numbers"],MD:["Time, liquid volume and mass","Represent and interpret data","Area","Perimeter"],G:["Reason with shapes and attributes"]},
+"4":{OA:["Four operations with whole numbers","Factors and multiples","Generate and analyze patterns"],NBT:["Place value in multi-digit numbers","Multi-digit arithmetic with place value"],NF:["Fraction equivalence and ordering","Build fractions from unit fractions","Decimal notation for fractions"],MD:["Measurement and unit conversion","Represent and interpret data","Angles"],G:["Lines, angles and classifying shapes"]},
+"5":{OA:["Write and interpret expressions","Patterns and relationships"],NBT:["The place value system","Whole numbers and decimals to hundredths"],NF:["Add and subtract fractions","Multiply and divide fractions"],MD:["Convert measurement units","Represent and interpret data","Volume"],G:["Graph on the coordinate plane","Classify two-dimensional figures"]}};
+// Common Core grades 6-8 (cluster names paraphrased, in order A, B, C)
+Object.assign(DN,{RP:"Ratios and proportional relationships",NS:"The number system",EE:"Expressions and equations",F:"Functions",SP:"Statistics and probability"});
+Object.assign(CCSS,{"6":{RP:["Ratio concepts and reasoning"],NS:["Divide fractions by fractions","Multi-digit computation, factors and multiples","Rational numbers and the number line"],EE:["Arithmetic and algebraic expressions","One-variable equations and inequalities","Dependent and independent variables"],G:["Area, surface area and volume"],SP:["Statistical variability","Summarize and describe distributions"]},
+"7":{RP:["Proportional relationships"],NS:["Operations with rational numbers"],EE:["Equivalent expressions","Real-life problems with expressions and equations"],G:["Draw, construct and describe figures","Angle measure, area, surface area and volume"],SP:["Random sampling and inferences","Compare two populations","Probability models"]},
+"8":{NS:["Irrational numbers"],EE:["Radicals and integer exponents","Proportional relationships, lines and linear equations","Linear equations and systems"],F:["Define, evaluate and compare functions","Use functions to model relationships"],G:["Congruence and similarity","The Pythagorean Theorem","Volume of cylinders, cones and spheres"],SP:["Patterns in bivariate data"]}});
+// Common Core high school: course area (conceptual category) > domain > clusters
+const CCHS=[["N","Number and quantity",[["RN","The real number system",["Properties of exponents and rational exponents","Rational and irrational numbers"]],["Q","Quantities",["Reason quantitatively and use units"]],["CN","The complex number system",["Arithmetic with complex numbers","Complex numbers on the plane","Complex numbers in polynomial identities and equations"]],["VM","Vectors and matrices",["Vector quantities","Operations on vectors","Matrices and their operations"]]]],
+["A","Algebra",[["SSE","Seeing structure in expressions",["Interpret the structure of expressions","Write expressions in equivalent forms"]],["APR","Polynomials and rational expressions",["Arithmetic on polynomials","Zeros and factors of polynomials","Polynomial identities","Rewrite rational expressions"]],["CED","Creating equations",["Create equations that describe numbers or relationships"]],["REI","Reasoning with equations and inequalities",["Solving equations as reasoning","Solve equations and inequalities in one variable","Solve systems of equations","Represent and solve equations graphically"]]]],
+["F","Functions",[["IF","Interpreting functions",["Functions and function notation","Interpret functions in context","Analyze functions in different representations"]],["BF","Building functions",["Build a function that models a relationship","Build new functions from existing ones"]],["LE","Linear, quadratic and exponential models",["Construct and compare models","Interpret expressions for functions in context"]],["TF","Trigonometric functions",["The unit circle","Model periodic phenomena","Prove and apply trigonometric identities"]]]],
+["G","Geometry",[["CO","Congruence",["Experiment with transformations","Congruence through rigid motions","Prove geometric theorems","Make geometric constructions"]],["SRT","Similarity, right triangles and trigonometry",["Similarity through transformations","Prove theorems with similarity","Right triangle trigonometry","Trigonometry with general triangles"]],["C","Circles",["Theorems about circles","Arc length and sector area"]],["GPE","Expressing geometric properties with equations",["Conic sections","Prove theorems with coordinates"]],["GMD","Geometric measurement and dimension",["Volume formulas","Two- and three-dimensional objects"]],["MG","Modeling with geometry",["Apply geometric concepts in modeling"]]]],
+["S","Statistics and probability",[["ID","Interpreting categorical and quantitative data",["One-variable data","Two-variable data","Interpret linear models"]],["IC","Making inferences and justifying conclusions",["Random processes in experiments","Inferences from surveys, experiments and studies"]],["CP","Conditional probability and the rules of probability",["Independence and conditional probability","Probabilities of compound events"]],["MD","Using probability to make decisions",["Expected values","Use probability to evaluate outcomes of decisions"]]]]];
+const GR=["K","1","2","3","4","5"],gName=g=>g==="K"?"Kindergarten":"Grade "+g;
+// NGSS K-5: grade > discipline > performance-expectation topic (short paraphrased names)
+const NGD={PS:"Physical science",LS:"Life science",ESS:"Earth and space science"};
+const NG={K:{PS:[["K-PS2","Pushes and pulls"],["K-PS3","Sunlight warms Earth's surface"]],LS:[["K-LS1","What plants and animals need"]],ESS:[["K-ESS2","Weather, and how living things change their surroundings"],["K-ESS3","Living things, people and the land"]]},
+"1":{PS:[["1-PS4","Light and sound"]],LS:[["1-LS1","How body parts help living things survive"],["1-LS3","Young plants and animals are like their parents"]],ESS:[["1-ESS1","Patterns of the sun, moon and stars"]]},
+"2":{PS:[["2-PS1","Properties of materials"]],LS:[["2-LS2","What plants need, and how animals help them"],["2-LS4","Variety of life in habitats"]],ESS:[["2-ESS1","Earth events, fast and slow"],["2-ESS2","Land, water and how they change"]]},
+"3":{PS:[["3-PS2","Forces, motion and magnets"]],LS:[["3-LS1","Life cycles"],["3-LS2","Living in groups"],["3-LS3","Inherited traits and variation"],["3-LS4","Fossils, survival and changing environments"]],ESS:[["3-ESS2","Weather and climate"],["3-ESS3","Weather hazards"]]},
+"4":{PS:[["4-PS3","Energy"],["4-PS4","Waves and information"]],LS:[["4-LS1","Structures, senses and survival"]],ESS:[["4-ESS1","Rock layers and Earth's history"],["4-ESS2","Weathering, erosion and Earth's features"],["4-ESS3","Energy resources and natural hazards"]]},
+"5":{PS:[["5-PS1","Matter and its interactions"],["5-PS2","Gravity"],["5-PS3","Energy in food comes from the sun"]],LS:[["5-LS1","Plants get matter from air and water"],["5-LS2","Ecosystems and the flow of matter"]],ESS:[["5-ESS1","Sun, stars and patterns in the sky"],["5-ESS2","Earth's systems and water"],["5-ESS3","Protecting Earth's resources"]]}};
+// One tree for both sets. Leaves carry the code prefix they match.
+const NODE={},LEAVES=[];const mk=(k,n,s,up,r)=>{NODE[k]={k,n,s,up,r,kids:[],p:[]};if(up)NODE[up].kids.push(k);return NODE[k]};
+mk("cc","Common Core math K–12","",null,"cc");mk("ng","NGSS science K–5","",null,"ng");
+for(const g of[...GR,"6","7","8"]){mk("c:"+g,gName(g),"","cc","cc");for(const d in CCSS[g]){mk("c:"+g+"."+d,DN[d],g+"."+d,"c:"+g,"cc");CCSS[g][d].forEach((n,i)=>{const k=g+"."+d+"."+"ABCD"[i];LEAVES.push(mk(k,n,k,"c:"+g+"."+d,"cc"))})}}
+mk("c:HS","High school","","cc","cc");
+for(const[cat,cn,doms]of CCHS){mk("c:HS."+cat,cn,"","c:HS","cc");for(const[d,dn,cl]of doms){const dk="HS"+cat+"-"+d;mk("c:"+dk,dn,dk,"c:HS."+cat,"cc");cl.forEach((n,i)=>{const k=dk+"."+"ABCD"[i];LEAVES.push(mk(k,n,k,"c:"+dk,"cc"))})}}
+for(const g of GR){mk("n:"+g,gName(g),"","ng","ng");for(const d in NG[g]){mk("n:"+g+":"+d,NGD[d],g+"-"+d,"n:"+g,"ng");for(const[k,n]of NG[g][d])LEAVES.push(mk(k,n,k,"n:"+g+":"+d,"ng"))}}
+LEAVES.push(mk("K-2-ETS1","Engineering design, K–2","K-2-ETS1","ng","ng"),mk("3-5-ETS1","Engineering design, 3–5","3-5-ETS1","ng","ng"));
+// C3 Framework, Dimension 2 (K–12): grade band > discipline > the framework's topic groups (indicator number ranges)
+const C3B=["K-2","3-5","6-8","9-12"],C3D={Civ:["Civics",[["Civic and political institutions",1,6],["Participation and deliberation",7,10],["Processes, rules and laws",11,14]]],Eco:["Economics",[["Economic decision making",1,2],["Exchange and markets",3,10],["The national economy",11,13],["The global economy",14,15]]],Geo:["Geography",[["Maps and spatial views of the world",1,3],["Human–environment interaction: place, regions and culture",4,6],["Human population: patterns and movement",7,9],["Global interconnections",10,12]]],His:["History",[["Change, continuity and context",1,3],["Perspectives",4,8],["Historical sources and evidence",9,13],["Causation and argumentation",14,17]]]};
+mk("c3","C3 social studies K–12","",null,"c3");
+for(const b of C3B){mk("s:"+b,"Grades "+b.replace("-","–"),"","c3","c3");for(const d in C3D){mk("s:"+b+":"+d,C3D[d][0],"","s:"+b,"c3");C3D[d][1].forEach(([n,lo,hi],i)=>LEAVES.push(mk("s:"+b+":"+d+":"+i,n,"D2."+d+"."+lo+(hi>lo?"–"+hi:""),"s:"+b+":"+d,"c3")))}}
+for(const x of LEAVES){x.p=[x.k];for(let u=NODE[x.up];u;u=NODE[u.up])u.p.push(x.k)}
+for(const k in NODE){const x=NODE[k];if(x.kids.length&&!x.s)x.s=x.p.length+(x.r==="cc"?" clusters":" topics")}
+const nodeOf=c=>{const s3=/^D2\.(Civ|Eco|Geo|His)\.(\d{1,2})\.(K-2|3-5|6-8|9-12)$/.exec(c);if(s3){const i=C3D[s3[1]][1].findIndex(([,lo,hi])=>+s3[2]>=lo&&+s3[2]<=hi);return i<0?"":"s:"+s3[3]+":"+s3[1]+":"+i}const k=/^(K|[1-8])\./.test(c)?c.split(".").slice(0,3).join("."):/^HS[NAFGS]-/.test(c)?c.split(".").slice(0,2).join("."):c.replace(/-\d+$/,"");return NODE[k]&&!NODE[k].kids.length?k:""};
+// Starter standards, matched by AI, for teachers to confirm
+const STD={"rounding-lines":"3.NBT.A.1","rounding-rodeo":"3.NBT.A.1 4.NBT.A.3","math-facts":"1.OA.C.6 2.OA.B.2 3.OA.C.7","clock-literacy":"1.MD.B.3 2.MD.C.7 3.MD.A.1","count-change":"2.MD.C.8","class-grocery":"4.MD.A.2 D2.Eco.1.3-5","fraction-fun":"3.OA.A.2 4.NF.B.4","digit-drills":"4.NBT.B.5 4.NBT.B.6 5.NBT.B.5 5.NBT.B.6","number-disks":"2.NBT.B.7 3.NBT.A.2 4.NBT.B.4","pv-blocks":"K.NBT.A.1 1.NBT.B.2 2.NBT.A.1","symmetry":"4.G.A.3","spend-money":"4.NBT.A.2 D2.Eco.1.6-8","polypad":"K.G.B.6 2.G.A.3 3.NF.A.1","phet-fractions":"3.NF.A.1 3.NF.A.2 3.NF.A.3","phet-build-fraction":"3.NF.A.1 4.NF.B.3","phet-fractions-equality":"3.NF.A.3 4.NF.A.1","phet-make-ten":"K.NBT.A.1 1.OA.C.6 1.NBT.B.2","illum-fraction-game":"3.NF.A.3 4.NF.B.3","calc-cafe":"5.NBT.B.7","size-of-space":"5-ESS1-1","nasa-eyes":"1-ESS1-1 5-ESS1-2","phet-gravity-orbits":"5-PS2-1","phet-states-matter":"2-PS1-1 5-PS1-1","phet-density":"2-PS1-1 5-PS1-3","live-thermo":"3-ESS2-1",
+"map-the-date":"D2.Geo.2.6-8 D2.His.2.6-8","timeline-builder":"D2.His.1.3-5","econ-figures":"D2.Eco.3.9-12",
+"oregon-trail":"D2.His.2.3-5 D2.Geo.7.3-5 D2.Eco.1.3-5","mission-crown":"D2.His.4.6-8 D2.His.14.6-8","mission-cheyenne":"D2.His.4.6-8 D2.Geo.5.6-8","mission-immigrants":"D2.Geo.7.6-8 D2.His.4.6-8","mission-dust":"D2.His.14.6-8 D2.Geo.4.6-8","mission-prisoner":"D2.His.4.6-8 D2.Civ.10.6-8","mission-civil-rights":"D2.Civ.7.6-8 D2.His.3.6-8",
+"icivics-right":"D2.Civ.12.6-8","icivics-whitehouse":"D2.Civ.2.6-8 D2.Civ.10.6-8","icivics-ratify":"D2.Civ.3.6-8 D2.His.4.6-8","icivics-branches":"D2.Civ.4.6-8","icivics-exec":"D2.Civ.4.6-8","seterra":"D2.Geo.1.3-5 D2.Geo.3.6-8","dollar-street":"D2.Geo.6.3-5 D2.Eco.1.6-8","spent":"D2.Eco.1.9-12 D2.Eco.2.9-12"};
+for(const[k,v]of Object.entries({"phet-equality-explorer":"6.EE.B.5 7.EE.B.4 HSA-REI.B.3","phet-slope-intercept":"8.EE.B.6 8.F.A.3 HSF-LE.A.2","phet-number-line-distance":"6.NS.C.7 6.NS.C.8","phet-center-variability":"6.SP.A.2 6.SP.B.5","geo-solids":"7.G.B.6 8.G.C.9","algebra-tiles":"HSA-APR.A.1 HSA-SSE.A.2","geogebra":"HSG-CO.A.5 HSF-IF.C.7","jeopardy-algebra":"6.EE.A.2 7.EE.A.1","jeopardy-7th":"7.NS.A.1 7.RP.A.2","calc-cafe":"7.RP.A.3","live-thermo":"6.NS.C.5"}))STD[k]=STD[k]?STD[k]+" "+v:v;
+const normStd=s=>{const c3=/^D2\.(CIV|ECO|GEO|HIS)\.(\d{1,2})\.(K-2|3-5|6-8|9-12)$/.exec(String(s||"").trim().toUpperCase());if(c3){const y="D2."+c3[1][0]+c3[1].slice(1).toLowerCase()+"."+(+c3[2])+"."+c3[3];return nodeOf(y)?y:""}const x=String(s||"").trim().toUpperCase();let y="";const xh=/^[NAFGS]-[A-Z]{1,3}\./.test(x)?"HS"+x:x;if(/^((K|[1-8])\.(CC|OA|NBT|NF|MD|G|RP|NS|EE|F|SP)|HS[NAFGS]-[A-Z]{1,3})\.[A-D](\.\d{1,2}[A-D]?)?$/.test(xh))y=xh.replace(/(\d)([A-D])$/,(m,n,l)=>n+l.toLowerCase());else if(/^((K|[1-5])-(PS|LS|ESS)\d|(K-2|3-5)-ETS1)-\d$/.test(x))y=x;return y&&nodeOf(y)?y:""};
+function stdHit(a,k){if(!k)return true;const n=NODE[k];if(!n)return true;return(a.std||[]).some(c=>n.p.includes(nodeOf(c)))}
+function renderStd(list,ok){const box=$("stdBox");if(!box)return;if(std&&!NODE[std])std="";const base=list.filter(a=>ok(a,"std")),cnt=k=>base.filter(a=>stdHit(a,k)).length;
+  const root=fw,cur=std||root,node=NODE[cur],path=[];for(let x=node;x;x=NODE[x.up])path.unshift(x);
+  const cr=path.map((x,i)=>i===path.length-1&&i>0?`<b>${esc(x.n)}</b>`:`<button type="button" data-std="${esc(x.k===root?"":x.k)}">${esc(i===0?(root==="cc"?"All K–12 math":root==="ng"?"All K–5 science":"All K–12 social studies"):x.n)}</button>`).join("<span>›</span>");
+  const shown=node.kids.length?node.kids:NODE[node.up].kids;
+  const leaves=LEAVES.filter(x=>x.r===root),covered=leaves.filter(x=>list.some(a=>stdHit(a,x.k))).length;
+  box.innerHTML=`<div class="stdh"><h2>Standards</h2><span class="fwt" role="group" aria-label="Standards set"><button type="button" data-fw="cc" aria-pressed="${fw==="cc"}">Common Core math</button><button type="button" data-fw="ng" aria-pressed="${fw==="ng"}">NGSS science</button><button type="button" data-fw="c3" aria-pressed="${fw==="c3"}">C3 social studies</button></span><span class="gapnote">${covered} of ${leaves.length} ${root==="cc"?"clusters":"topics"} have an app · dashed boxes are gaps</span></div><nav class="crumb" aria-label="Standards path">${cr}</nav><div class="stdg">${shown.map(k=>{const x=NODE[k],n=cnt(k),on=std===k,up=x.up===root?"":x.up;return`<button type="button" class="sc${n?"":" gap"}" data-std="${esc(on?up:k)}" aria-pressed="${on}"><b>${esc(x.n)}</b><small>${esc(x.s)} · ${n?`<span class="n">${n} app${n===1?"":"s"}</span>`:"gap, no apps yet"}</small></button>`}).join("")}</div><p class="gapnote" style="margin:8px 0 0">Tap a box to narrow, tap the path to back up. Starter codes were matched by AI: tap ✓ or ✗ beside a code on any card to confirm it or say it doesn't fit.</p>`}
+// Teacher votes on standards: +1 confirm, -1 doesn't fit. A starter code drops after two more ✗ than ✓; a teacher's suggestion shows while it has more ✓ than ✗.
+function applyStd(list){const M=new Map(),who=me||"local";
+  for(const[uid,d]of votes){const sv=d.sv||{};for(const k in sv){const p=k.indexOf("|");if(p<1)continue;const id=k.slice(0,p),c=normStd(k.slice(p+1)),v=sv[k];if(!c||(v!==1&&v!==-1))continue;if(!M.has(id))M.set(id,new Map());const m=M.get(id),e=m.get(c)||{up:0,down:0,mine:0};v>0?e.up++:e.down++;if(uid===who)e.mine=v;m.set(c,e)}}
+  return list.map(a=>{const m=M.get(a.id)||new Map(),info=[],seen=new Set();
+    for(const c of a.std||[]){if(seen.has(c))continue;seen.add(c);const e=m.get(c)||{up:0,down:0,mine:0};info.push({c,...e,src:a.stdSrc,keep:e.up-e.down>-2})}
+    for(const[c,e]of m)if(!seen.has(c))info.push({c,...e,src:"teacher",keep:e.up-e.down>0});
+    return{...a,std:info.filter(s=>s.keep).map(s=>s.c),stdInfo:info}})}
+const HOW=[["whole","Whole class"],["small","Small group"],["indep","Independent practice"],["home","Homework"]];
+const YEAR=365*864e5,SEM=(d=>d.getMonth()>=7?new Date(d.getFullYear(),7,1).getTime():new Date(d.getFullYear(),0,1).getTime())(new Date());
+const pick=(R,tags,d)=>{for(const[l,re]of R)if(tags.some(t=>re.test(t)))return l;return d};
+const withCat=a=>({...a,subj:pick(SUBJ,a.tags,"Classroom and teacher"),typ:pick(TYPE,a.tags,"Practice and activities"),facts:FX[a.id]||FACTS[a.src]||[],std:a.std||(STD[a.id]?STD[a.id].split(" "):[]),stdSrc:a.std?"maker":"ai"});
+const USE="i-use-it",lab=t=>t===USE?"i-use-it!":t;
+const GRADE=/^(prek|k|k-2|k-5|grade-\d+(-\d+)?|middle-school|high-school|college|all-grades)$/;
+const DUP=new Set(["printable","worksheets","simulation","game","teacher-tool","classroom-management","needs-tags"]);
+const AREA={Math:["algebra","geometry","statistics"],Science:["chemistry","physics","biology","space","climate","weather","forensics","lab-safety"],Literacy:["reading","writing","creative-writing","spelling","vocabulary","grammar"],"Social studies":["us-history","history","civics","geography","economics","digital-citizenship"],"Arts and music":["art","drawing","music","orchestra"],"Special education":["aac","slp","deaf-hoh"],"Life skills":["nutrition","health","drivers-ed","vocational"]};
+// Tag tree, shaped like Common Core (subject > domain > skill), NGSS (science > discipline > topic) and C3 (social studies > discipline > topic); grades roll up to bands
+const TOP=["math","science","literacy","social-studies","arts","special-ed","life-skills","classroom"];
+const SUBTAG={Math:"math",Science:"science",Literacy:"literacy","Social studies":"social-studies","Arts and music":"arts","Special education":"special-ed","Life skills":"life-skills","Classroom and teacher":"classroom"};
+const PARENT={},tie=(p,s)=>s.split(" ").forEach(k=>{PARENT[k]=p});
+tie("math","counting operations base-ten fractions measurement-data geometry ratios number-system algebra functions statistics number-line manipulatives calculator real-world-math");
+tie("operations","multiplication math-facts addition");tie("base-ten","place-value rounding long-division");tie("fractions","equivalent-fractions");
+tie("measurement-data","telling-time money volume");tie("money","counting-coins");tie("geometry","symmetry");tie("number-system","negative-numbers");tie("ratios","percent");tie("functions","graphing");
+tie("science","physical-science life-science earth-space engineering forensics lab-safety");tie("physical-science","chemistry physics states-of-matter density");tie("life-science","biology");tie("earth-space","space weather climate");
+tie("literacy","reading writing language speaking-listening");tie("reading","word-study book-clubs");tie("word-study","morphology");tie("writing","creative-writing typing");tie("language","spelling grammar vocabulary proofreading");tie("speaking-listening","discussion");
+tie("social-studies","history civics geography economics digital-citizenship");tie("history","us-history timelines history-sim");tie("us-history","westward-expansion american-revolution native-history immigration great-depression world-war-ii civil-rights");tie("civics","government constitution elections");tie("geography","maps global-studies");tie("economics","personal-finance");
+tie("arts","art music");tie("art","drawing");tie("music","orchestra composing");
+tie("special-ed","aac slp deaf-hoh visual-schedule reinforcement");tie("slp","articulation");
+tie("life-skills","nutrition health drivers-ed vocational email");
+tie("classroom","classroom-jobs hall-pass noise-level timer transitions behavior pbis participation");
+tie("k-2","k grade-1 grade-2");tie("grade-3-5","grade-3 grade-4 grade-5");tie("middle-school","grade-6 grade-7 grade-8");tie("high-school","grade-9 grade-10 grade-11 grade-12");
+// Domains that sit in one grade band in the standards imply that band
+const BAND={counting:"k",fractions:"grade-3-5",ratios:"middle-school","number-system":"middle-school",algebra:"middle-school",functions:"middle-school",statistics:"middle-school","counting-coins":"k-2"};
+const KIDS={};for(const k in PARENT)(KIDS[PARENT[k]]=KIDS[PARENT[k]]||[]).push(k);
+const isTree=t=>!GRADE.test(t)&&(TOP.includes(t)||t in PARENT);
+const chain=t=>{const r=[];for(let x=t,i=0;x&&i<6&&!GRADE.test(x);x=PARENT[x],i++)r.unshift(x);return r};
+const AREAS={has:t=>isTree(t)};
+const AREAN={"social-studies":"Social studies","arts":"Arts and music","special-ed":"Special education","life-skills":"Life skills","classroom":"Classroom and teacher","counting":"Counting and cardinality","operations":"Operations and algebraic thinking","base-ten":"Number and operations in base ten","measurement-data":"Measurement and data","ratios":"Ratios and proportions","number-system":"The number system","physical-science":"Physical science","life-science":"Life science","earth-space":"Earth and space science","speaking-listening":"Speaking and listening","word-study":"Word study","us-history":"U.S. history","slp":"Speech (SLP)","aac":"AAC","deaf-hoh":"Deaf and hard of hearing","drivers-ed":"Driver's ed","lab-safety":"Lab safety","creative-writing":"Creative writing","digital-citizenship":"Digital citizenship","math-facts":"Math facts","real-world-math":"Real-world math","place-value":"Place value","long-division":"Long division","telling-time":"Telling time","counting-coins":"Counting coins","number-line":"Number line","negative-numbers":"Negative numbers","equivalent-fractions":"Equivalent fractions","states-of-matter":"States of matter","book-clubs":"Book clubs","visual-schedule":"Visual schedule","classroom-jobs":"Classroom jobs","hall-pass":"Hall pass","noise-level":"Noise level","pbis":"PBIS","civil-rights":"Civil rights","world-war-ii":"World War II","great-depression":"Great Depression","american-revolution":"American Revolution","westward-expansion":"Westward expansion","native-history":"Native history","global-studies":"Global studies","personal-finance":"Personal finance","history-sim":"History simulations"};
+const areaName=t=>AREAN[t]||t.replace(/-/g," ").replace(/^./,c=>c.toUpperCase());
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/^#+/,"").trim().replace(/[\s_]+/g,"-").replace(/[^a-z0-9-]/g,"").replace(/-+/g,"-").replace(/^-|-$/g,"").slice(0,30);
+const okUrl=u=>/^https:\/\/[^\s<>"']+$/.test(String(u||""));
+
+let db=null,user=null,me=null,isOwner=false,canWrite=false;
+let votes=new Map(),subs=new Map(),meta={map:{},hidden:[]};
+let TAGS=[];
+let myList=[],listBusy=false,listAgain=false,view=location.hash==="#my-sweetsuite"?"mine":location.hash==="#how-to"?"how":location.hash==="#my-apps"?"apps":location.hash==="#add-app"?"add":"all";
+let srcS=new Set(),typS=new Set();const many=e=>!!(e&&(e.ctrlKey||e.metaKey))||matchMedia("(hover: none)").matches;
+let myV={},busy=false,src="all",std="",fw="cc",mySV={},sel=new Set(),showAll=false,subj="all",typ="all",myHow={},myRep={},askId=null,groupBy="tag";
+
+const canon=t=>{let x=t,i=0;while(meta.map&&meta.map[x]&&i++<4)x=meta.map[x];return x};
+function apps(){const out=[...SEED];for(const[uid,d]of subs){(Array.isArray(d.apps)?d.apps:[]).slice(0,20).forEach((a,i)=>{if(a&&a.t&&okUrl(a.url))out.push({id:"u"+uid.slice(0,10)+"-"+i,t:String(a.t).slice(0,60),d:String(a.d||"").slice(0,200),src:"cm",url:a.url,tags:(Array.isArray(a.tags)?a.tags:[]).map(norm).filter(Boolean).slice(0,8),std:(Array.isArray(a.std)?a.std:[]).map(normStd).filter(Boolean).slice(0,8),by:String(a.s||"").slice(0,60)})})}return out.map(withCat)}
+function scores(list){const hidden=new Set(meta.hidden||[]);const S=new Map();const now=Date.now();for(const a of list){const m=new Map();for(const t of a.tags){const c=canon(t);if(c&&!hidden.has(c)&&!DUP.has(c)&&c!==USE)m.set(c,{n:1,mine:false})}m.set(USE,{n:0,mine:false,sem:0});S.set(a.id,m)}
+  for(const[uid,d]of votes){const v=d.v||{};for(const k in v){const p=k.indexOf("|");if(p<1)continue;const id=k.slice(0,p),c=canon(norm(k.slice(p+1)));const m=S.get(id);if(!m||!c||hidden.has(c)||DUP.has(c))continue;const val=v[k];if(c===USE&&typeof val==="number"&&val>1&&now-val>YEAR)continue;const e=m.get(c)||{n:0,mine:false};if(val===-1&&c!==USE){e.no=(e.no||0)+1;if(uid===(me||"local"))e.myNo=true;m.set(c,e);continue}e.n++;if(c===USE&&typeof val==="number"&&val>=SEM)e.sem++;if(uid===(me||"local"))e.mine=true;m.set(c,e)}}
+  fillTree(list,S);return S}
+
+function render(){if(view==="apps"){renderLaunch();return}
+  const list=applyStd(apps()),S=scores(list),words=$("q").value.toLowerCase().split(/\s+/).filter(w=>w&&!w.startsWith("#"));
+  const mineSet=new Set(myList);
+  const ok=(a,skip)=>{if(view==="mine"){if(!mineSet.has(a.id))return false}else{if(skip!=="src"&&srcS.size&&!srcS.has(a.src))return false;if(skip!=="subj"&&subj!=="all"&&a.subj!==subj)return false;if(skip!=="typ"&&typS.size&&!typS.has(a.typ))return false;if(skip!=="std"&&!stdHit(a,std))return false}const m=S.get(a.id),has=t=>{const e=m.get(t);return!!(e&&e.n)};
+    // Grades and subjects: any pick matches. Tags: every pick must match.
+    const sg=skip==="grade"?[]:[...sel].filter(t=>GRADE.test(t)),st=skip==="subj"?[]:[...sel].filter(isTree),so=[...sel].filter(t=>!GRADE.test(t)&&!isTree(t));
+    if(sg.length&&!sg.some(has))return false;if(st.length&&!st.some(has))return false;if(!so.every(has))return false;
+    const hay=(a.t+" "+a.d+" "+a.by+" "+a.subj+" "+a.typ+" "+(a.std||[]).join(" ")+" "+[...m.keys()].join(" ")+" "+Object.keys(meta.map||{}).filter(k=>m.has(canon(k))).join(" ")).toLowerCase();return words.every(w=>hay.includes(w))};
+  const vis=list.filter(a=>ok(a));
+  // AND counts: each number = how many apps you'd see with every current filter plus that choice
+  const cnt=new Map();for(const a of vis){for(const[t,e]of S.get(a.id))if(t!==USE&&e.n)cnt.set(t,(cnt.get(t)||0)+1)}
+  for(const t of sel)if(t!==USE&&!cnt.has(t))cnt.set(t,0);
+  const useN=vis.filter(a=>S.get(a.id).get(USE).n).length;
+  if(view==="mine")vis.sort((x,y)=>myList.indexOf(x.id)-myList.indexOf(y.id));else vis.sort((x,y)=>S.get(y.id).get(USE).n-S.get(x.id).get(USE).n);
+  const all=[...cnt].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  {const tc=new Map();let un=0;for(const a of list){for(const[t,e]of S.get(a.id)){if(t===USE){if(e.n)un++;continue}if(e.n)tc.set(t,(tc.get(t)||0)+1)}}TAGS=[...tc];TAGS.push([USE,un])}
+  const chip=([t,n])=>`<button class="c" data-tag="${esc(t)}" aria-pressed="${sel.has(t)}">#${esc(t)}<small>${n}</small></button>`;
+  const gc=new Map();for(const a of list.filter(a=>ok(a,"grade")))for(const[t,e]of S.get(a.id))if(GRADE.test(t)&&e.n)gc.set(t,(gc.get(t)||0)+1);for(const t of sel)if(GRADE.test(t)&&!gc.has(t))gc.set(t,0);
+  const gr=[...gc].sort((a,b)=>gOrd(a[0])-gOrd(b[0]));
+  $("gradeRow").innerHTML='<span class="lbl">Grade</span>'+gr.map(chip).join("");
+  const rest=all.filter(([t])=>!GRADE.test(t)&&!AREAS.has(t)),shown=rest;
+  $("tagRow").innerHTML='<span class="lbl">Tags</span>'+`<button class="c use${useN||sel.has(USE)?"":" zero"}" data-tag="${USE}" aria-pressed="${sel.has(USE)}">#i-use-it!<small>${useN}</small></button>`+shown.map(chip).join("")+(rest.length?"":`<span class="note">No other tags match these filters.</span>`);
+  const srcBase=list.filter(a=>ok(a,"src"));
+  const srcs=["all","td","th","cl","ed","ow","bs","cm"].filter(k=>k==="all"||list.some(a=>a.src===k));
+  $("srcRow").innerHTML='<span class="lbl">Found on</span>'+srcs.map(k=>`<button class="c" data-src="${k}" aria-pressed="${k==="all"?!srcS.size:srcS.has(k)}">${k==="all"?"Everywhere":esc(SRC[k][0])}<small>${k==="all"?srcBase.length:srcBase.filter(a=>a.src===k).length}</small></button>`).join("");
+  $("srcRow").querySelectorAll("[data-src]").forEach(b=>b.classList.toggle("zero",b.getAttribute("aria-pressed")!=="true"&&b.querySelector("small").textContent==="0"));
+  // order stays fixed (by catalog size) so chips don't jump around as counts change
+  const rowOf=(id,lbl,key,cur)=>{const base=list.filter(a=>ok(a,key)),tot=new Map(),c=new Map();list.forEach(a=>{tot.set(a[key],(tot.get(a[key])||0)+1);c.set(a[key],c.get(a[key])||0)});base.forEach(a=>c.set(a[key],c.get(a[key])+1));
+    $(id).innerHTML=`<span class="lbl">${lbl}</span><button class="c" data-${key}="all" aria-pressed="${!cur.size}">All<small>${base.length}</small></button>`+[...c].sort((x,y)=>tot.get(y[0])-tot.get(x[0])||x[0].localeCompare(y[0])).map(([k,n])=>`<button class="c${n||cur.has(k)?"":" zero"}" data-${key}="${esc(k)}" aria-pressed="${cur.has(k)}">${esc(k)}<small>${n}</small></button>`).join("")};
+  subjMenu(list,ok,S);rowOf("typeRow","Type","typ",typS);renderStd(list,ok);
+  if(0){const R=$("subjRow"),inUse=new Set(TAGS.filter(([,n])=>n).map(([t])=>t));for(const sj in AREA){const btn=[...R.querySelectorAll("[data-subj]")].find(x=>x.dataset.subj===sj);if(!btn)continue;
+    btn.insertAdjacentHTML("afterend",AREA[sj].filter(t=>inUse.has(t)||sel.has(t)).map(t=>{const n=cnt.get(t)||0;return`<button type="button" class="c sub${n||sel.has(t)?"":" zero"}" data-area="${esc(t)}" data-sj="${esc(sj)}" aria-pressed="${sel.has(t)}">${esc(areaName(t))}<small>${n}</small></button>`}).join(""))}}
+  updMenus(vis.length);
+  const HM=new Map();for(const[,d]of votes){const h=d.how||{};for(const id in h){const k=h[id];if(!HOW.some(x=>x[0]===k))continue;const o=HM.get(id)||{};o[k]=(o[k]||0)+1;HM.set(id,o)}}
+  if(isOwner){const R=new Map();for(const[,d]of votes)for(const id in(d.rep||{}))R.set(id,(R.get(id)||0)+1);$("repOut").innerHTML=R.size?[...R].map(([id,n])=>{const a=list.find(x=>x.id===id);return a?`<div>${esc(a.t)} · ${n} report${n>1?"s":""}</div>`:""}).join(""):"None yet."}
+  $("selTags").innerHTML=[...sel].map(t=>`<button type="button" class="sel" data-un="${esc(t)}" aria-label="Remove #${esc(lab(t))}">#${esc(lab(t))} ✕</button>`).join("");
+  $("taglist").innerHTML=all.slice(0,200).map(([t])=>`<option value="#${esc(t)}">`).join("");
+  $("rtitle").textContent=view==="mine"?`My SweetSuite · ${vis.length} app${vis.length===1?"":"s"}`:sel.size||words.length||srcS.size||subj!=="all"||typS.size||std?`${vis.length} app${vis.length===1?"":"s"} match`:"All apps";
+  document.body.dataset.view=view;$("howBtn").setAttribute("aria-pressed",view==="how");$("addBtn").setAttribute("aria-pressed",view==="add");
+  $("myN").textContent=myList.filter(id=>list.some(a=>a.id===id)).length;$("myBtn").setAttribute("aria-pressed",view==="mine");$("mybar").classList.toggle("on",view==="mine");
+  const voters=[...votes.values()].filter(d=>Object.keys(d.v||{}).length).length;
+  $("stats").innerHTML=`<span><b>${list.length}</b>apps</span><span><b>${TAGS.length-1}</b>tags</span><span><b>${srcs.length-1}</b>sources</span><span><b>${voters}</b>teachers voting</span>`;
+  document.querySelectorAll("[data-group]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.group===groupBy));
+  $("grid").classList.toggle("grid",!(view==="mine"&&vis.length));
+  $("grid").innerHTML=vis.length?(view==="mine"?myGroups(vis,S).map(([k,L])=>`<section class="grp"><h3>${esc(k)}<small>${L.length}</small></h3><div class="minis">${L.map(a=>mini(a,S.get(a.id))).join("")}</div></section>`).join(""):vis.map(a=>card(a,S.get(a.id),HM.get(a.id))).join("")):(view==="mine"&&!myList.length?`<div class="empty">Your SweetSuite is empty. Tap <b>☆ Save</b> on any app, or <b>#i-use-it!</b>, and it lands here.</div>`:`<div class="empty">No apps match yet. Clear a tag, or add the app you were hoping to find below.</div>`);
+}
+const gOrd=t=>t==="prek"?0:t==="k"?1:t.startsWith("k-")?2:t.startsWith("grade-")?2+parseInt(t.slice(6)):t==="middle-school"?20:t==="high-school"?30:40;
+function mini(a,m){const u=m.get(USE);const t=okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:`<b>${esc(a.t)}</b>`;
+  return `<div class="mini" data-s="${a.src}">${t}<span class="mm">${esc(a.typ)} · ${u.n} use${u.n===1?"s":""} it</span><button type="button" class="mstd" data-pick="${esc(a.id)}" aria-label="Add standards to ${esc(a.t)}">+ Add standards</button><button type="button" class="mx" data-save="${esc(a.id)}" aria-label="Remove ${esc(a.t)} from My SweetSuite">✕</button></div>`}
+function myGroups(vis,S){const G=new Map(),add=(k,a)=>{if(!G.has(k))G.set(k,[]);G.get(k).push(a)};
+  if(groupBy==="subj"||groupBy==="typ"){for(const a of vis)add(a[groupBy],a)}
+  else{const tagsOf=a=>[...S.get(a.id)].filter(([t,e])=>t!==USE&&e.n&&!GRADE.test(t)).map(([t])=>t);const f=new Map();for(const a of vis)for(const t of tagsOf(a))f.set(t,(f.get(t)||0)+1);
+    for(const a of vis){let best=null,bf=0;for(const t of tagsOf(a)){const n=f.get(t);if(n>bf||(n===bf&&best&&t<best)){best=t;bf=n}}add(best&&bf>1?"#"+best:"Other saved apps",a)}}
+  return[...G].sort((x,y)=>(x[0]==="Other saved apps")-(y[0]==="Other saved apps")||y[1].length-x[1].length||x[0].localeCompare(y[0]))}
+function card(a,m,hm){
+  const u=m.get(USE),all=[...m].filter(([t,e])=>t!==USE&&e.n);
+  const grades=all.filter(([t])=>GRADE.test(t)).map(([t])=>t).sort((x,y)=>gOrd(x)-gOrd(y)),areas=all.filter(([t])=>AREAS.has(t)).map(([t])=>t);
+  const tags=all.filter(([t])=>!GRADE.test(t)&&!AREAS.has(t)).sort((x,y)=>y[1].n-x[1].n||x[0].localeCompare(y[0]));
+  const title=okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:esc(a.t);
+  const saved=myList.includes(a.id);
+  const facts=a.facts.map(f=>`<span class="fk">✓ ${esc(f)}</span>`).join("")+`<span class="fk unk">Login and data: not checked yet</span>`;
+  const ask=askId===a.id?`<div class="ask">How do you use it? <span class="note">Optional</span><div class="hw">${HOW.map(([k,l])=>`<button type="button" data-how="${esc(a.id)}" data-k="${k}" aria-pressed="${myHow[a.id]===k}">${l}</button>`).join("")}<button type="button" data-noask="1">No thanks</button></div><div class="askstd">Which standards did it help you teach? <button type="button" data-pick="${esc(a.id)}">+ Add standards</button></div></div>`:"";
+  return `<article class="card" data-s="${a.src}"><div class="ch"><div class="src"><b>${esc(SRC[a.src][0])}</b>${a.by?" · "+esc(a.by):""}</div><button class="save-b" data-save="${esc(a.id)}" aria-pressed="${saved}" aria-label="${saved?"Remove from":"Save to"} My SweetSuite">${saved?"★ Saved":"☆ Save"}</button></div><h3>${title}</h3>
+  <p class="desc${a.d?"":" miss"}">${a.d?esc(a.d):"No description from the maker yet. Tags help teachers find it."}</p>
+  <div class="sec">Catalog</div><div class="cat"><button class="cc" data-typ="${esc(a.typ)}">${esc(a.typ)}</button></div>
+  <div class="sec">Subject and grade tags</div><div class="tree">${treeChips(a,m)}</div>
+  <div class="sec sech">Standards<button type="button" class="pkb sm" data-pick="${esc(a.id)}" aria-label="Add standards to ${esc(a.t)}">+ Add standards</button></div>${a.stdInfo&&a.stdInfo.length?`<div class="stds">${a.stdInfo.map(s=>`<span class="sv${s.keep?"":" drop"}"><span class="tip" role="tooltip"><b>${esc(s.c)}</b>${esc(pathOf(s.c))}<small>${s.src==="ai"?"AI starter match":s.src==="maker"?"Added with the app":"Suggested by a teacher"} · ✓ ${s.up} ✗ ${s.down}${s.keep?"":" · dropped by votes"}<br>Click the code to see every app for it.</small></span><button class="cc std" data-std="${esc(nodeOf(s.c))}" aria-label="${esc(s.c)}: ${esc(pathOf(s.c))}">${esc(s.c)}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="1" aria-pressed="${s.mine===1}" aria-label="${esc(s.c)} fits: ${s.up}">✓ ${s.up}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="-1" aria-pressed="${s.mine===-1}" aria-label="${esc(s.c)} doesn't fit: ${s.down}">✗ ${s.down}</button></span>`).join("")}</div>`:`<span class="note">No standards yet.</span>`}
+  
+  <div class="sec">Checked facts</div><div class="facts">${facts}</div>
+  <div class="sec">Hashtags</div><div class="tags">${tags.map(([t,e])=>`<span class="t${e.mine?" on":""}${sel.has(t)?" hit":""}"><button data-tag="${esc(t)}" title="Show apps tagged #${esc(t)}">#${esc(t)}</button>${e.mine?`<button class="tx" data-vote="${esc(a.id)}" data-t="${esc(t)}" aria-label="Remove your #${esc(t)} tag">✕</button>`:""}</span>`).join("")||'<span class="note">No hashtags yet.</span>'}</div>
+  <form class="add" data-add="${esc(a.id)}"><input placeholder="Add a tag" data-ac="add" autocomplete="off" maxlength="31" aria-label="Add a tag to ${esc(a.t)}"><button>Add</button></form>
+  <div class="useline"><button class="use-b" data-vote="${esc(a.id)}" data-t="${USE}" aria-pressed="${u.mine}" aria-label="${u.mine?"Take back I use it":"I use it"}">✓ #i-use-it!</button><div class="cnt"><b>${u.n}</b> teacher${u.n===1?"":"s"} use${u.n===1?"s":""} this<br><span class="note">${u.sem} this semester</span></div></div>
+  ${ask}<div class="foot"><span>${howLine(hm)}</span><button type="button" class="rep" data-rep="${esc(a.id)}">Report a problem</button></div></article>`}
+function cardOld(a,m){
+  const u=m.get(USE),tags=[...m].filter(([t])=>t!==USE).sort((x,y)=>y[1].n-x[1].n||x[0].localeCompare(y[0]));
+  const title=okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:esc(a.t);
+  return `<article class="card" data-s="${a.src}"><div class="ch"><div class="src"><b>${esc(SRC[a.src][0])}</b>${a.by?" · "+esc(a.by):""}</div><div class="acts"><button class="save-b" data-save="${esc(a.id)}" aria-pressed="${myList.includes(a.id)}" aria-label="${myList.includes(a.id)?"Remove from":"Save to"} My SweetSuite">${myList.includes(a.id)?"★ Saved":"☆ Save"}</button><button class="use-b" data-vote="${esc(a.id)}" data-t="${USE}" aria-pressed="${u.mine}" aria-label="${u.mine?"Take back I use it":"I use it"}: ${u.n} teacher${u.n===1?"":"s"}">#i-use-it!<span>${u.n}</span></button></div></div><h3>${title}</h3>
+  <p class="desc${a.d?"":" miss"}">${a.d?esc(a.d):"No description from the maker yet. Tags help teachers find it."}</p>
+  <div class="tags">${tags.map(([t,e])=>`<span class="t${e.mine?" on":""}${sel.has(t)?" hit":""}"><button data-tag="${esc(t)}" title="Show apps tagged #${esc(t)}">#${esc(t)}</button><button class="tv" data-vote="${esc(a.id)}" data-t="${esc(t)}" aria-pressed="${e.mine}" aria-label="${e.mine?"Remove your vote for":"Vote for"} #${esc(t)}">▲ ${e.n}</button></span>`).join("")}</div>
+  <form class="add" data-add="${esc(a.id)}"><input placeholder="Add a tag" data-ac="add" autocomplete="off" maxlength="31" aria-label="Add a tag to ${esc(a.t)}"><button>Add</button></form></article>`}
+
+function flash(msg,el="flash"){$(el).textContent=msg;clearTimeout(flash[el]);flash[el]=setTimeout(()=>{$(el).textContent=""},4000)}
+const b64u=u=>{let s="";for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")};
+async function phoneLink(){const L=apps().filter(a=>myList.includes(a.id)&&okUrl(a.url)).sort((x,y)=>myList.indexOf(x.id)-myList.indexOf(y.id));
+  const raw=new TextEncoder().encode(JSON.stringify({v:1,at:Date.now(),a:L.map(a=>[a.t,a.url,a.src,a.subj])}));let k="j",b=raw;
+  try{if(typeof CompressionStream!=="undefined"){b=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());k="z"}}catch(e){b=raw;k="j"}
+  return{link:PHONE+"#"+k+b64u(b),n:L.length}}
+function qrSvg(text){if(typeof qrcode!=="function")return"";for(const lv of["M","L"]){try{const q=qrcode(0,lv);q.addData(text);q.make();const n=q.getModuleCount(),m=3;let p="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))p+=`M${c+m} ${r+m}h1v1h-1z`;
+  return`<svg viewBox="0 0 ${n+2*m} ${n+2*m}" role="img" aria-label="QR code that opens My SweetSuite on your phone" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${p}" fill="#1d2733"/></svg>`}catch(e){}}return""}
+async function showPhone(){const P=$("phone");$("phoneBtn").setAttribute("aria-expanded",phoneOn);P.classList.toggle("on",phoneOn);if(!phoneOn){P.innerHTML="";return}
+  const{link,n}=await phoneLink();if(!phoneOn)return;
+  if(!n){P.innerHTML=`<div style="grid-column:1/-1"><h3>Put My SweetSuite on your phone</h3><p class="note">Save a few apps first with ☆ Save, then come back here for your code.</p></div>`;return}
+  const svg=qrSvg(link);
+  P.innerHTML=`<div class="qr">${svg||"The code couldn't load here. Use Copy link instead."}</div><div><h3>Put My SweetSuite on your phone</h3><ol><li>Point your phone's camera at the code and tap the link.</li><li><b>iPhone:</b> tap Share, then <b>Add to Home Screen</b>. <b>Android:</b> tap ⋮, then <b>Add to Home screen</b>.</li><li>Tap the new <b>SweetSuite</b> icon any time: your ${n} saved app${n===1?"":"s"} show as icons, one tap to open each.</li></ol><div class="plink"><input id="plinkIn" readonly value="${esc(link)}" aria-label="Link to My SweetSuite for your phone"><button type="button" id="pcopy">Copy link</button><a href="${esc(link)}" target="_blank" rel="noopener">Open</a></div><p class="note">Saved more apps later? Scan a fresh code, or copy this link to your phone and paste it under <b>Add / Update</b> in the phone app. Your list travels inside the link, so nothing is stored on a server.</p></div>`}
+const ini=t=>{const w=String(t).replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);if(!w.length)return"?";return w.length>1?(w[0][0]+w[1][0]).toUpperCase():w[0][0].toUpperCase()+(w[0][1]||"").toLowerCase()};
+function renderLaunch(){document.body.dataset.view="apps";const list=apps(),L=myList.map(id=>list.find(a=>a.id===id)).filter(a=>a&&okUrl(a.url));
+  const q=$("lq");q.hidden=L.length<9;const w=q.hidden?"":q.value.trim().toLowerCase();
+  const F=w?L.filter(a=>(a.t+" "+a.subj+" "+a.typ+" "+a.by).toLowerCase().includes(w)):L;
+  $("lN").textContent=L.length+" app"+(L.length===1?"":"s");
+  const ic=a=>`<a class="ic" data-s="${esc(a.src)}" href="${esc(a.url)}" target="_blank" rel="noopener"><i aria-hidden="true">${esc(ini(a.t))}</i><span>${esc(a.t)}</span></a>`;
+  let h;
+  if(!L.length)h=`<div class="lempty">No saved apps yet. Tap <b>Edit my list</b>, then tap <b>☆ Save</b> on the apps you want here.</div>`;
+  else if(!F.length)h=`<div class="lempty">No saved app matches “${esc(w)}”.</div>`;
+  else if(L.length>=9&&!w){const G=new Map();for(const a of F){if(!G.has(a.subj))G.set(a.subj,[]);G.get(a.subj).push(a)}h=[...G].sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0])).map(([k,A])=>`<section class="lg"><h3>${esc(k)}</h3><div class="icons">${A.map(ic).join("")}</div></section>`).join("")}
+  else h=`<div class="icons">${F.map(ic).join("")}</div>`;
+  $("lout").innerHTML=h;
+  $("lsync").textContent="Saved on this device"}
+$("lq").addEventListener("input",renderLaunch);
+let openMenu="";
+function placeMenu(){document.querySelectorAll(".mp").forEach(p=>p.classList.toggle("on",p.id==="mp-"+openMenu));document.querySelectorAll(".mb").forEach(b=>b.setAttribute("aria-expanded",b.dataset.menu===openMenu));$("mback").classList.toggle("on",!!openMenu);
+  if(!openMenu||innerWidth<=600)return;const p=$("mp-"+openMenu),b=document.querySelector('.mb[data-menu="'+openMenu+'"]'),bar=$("mbar"),W=bar.parentElement.clientWidth;
+  p.style.top=(bar.offsetTop+bar.offsetHeight+6)+"px";p.style.left=Math.max(0,Math.min(b.offsetLeft,W-p.offsetWidth))+"px"}
+function updMenus(n){const set=(k,t,on)=>{const b=document.querySelector('.mb[data-menu="'+k+'"]'),x=document.querySelector('.mclr[data-clear="'+k+'"]');if(!b||!x)return;b.textContent=t+" ▾";b.classList.toggle("on",on);b.classList.toggle("hasx",on);x.hidden=!on};
+  const ar=[...sel].filter(t=>AREAS.has(t)),gr=[...sel].filter(t=>GRADE.test(t)),tg=[...sel].filter(t=>!GRADE.test(t)&&!AREAS.has(t));
+  const sj=(subj!=="all"?subj:"")+(ar.length?(subj!=="all"?" › ":"")+(ar.length===1?chain(ar[0]).map(areaName).join(" › "):ar.length+" subjects"):"");
+  set("subj",sj?"Subject: "+sj:"Subject",!!sj);
+  set("typ",typS.size?"Type: "+(typS.size===1?[...typS][0]:typS.size+" types"):"Type",typS.size>0);
+  set("grade",gr.length?"Grade: "+(gr.length===1?"#"+gr[0]:gr.length+" grades"):"Grade",gr.length>0);
+  set("tag",tg.length?"Tags: "+(tg.length===1?"#"+lab(tg[0]):tg.length+" tags"):"Tags",tg.length>0);
+  set("src",srcS.size?"Found on: "+(srcS.size===1?SRC[[...srcS][0]][0]:srcS.size+" sites"):"Found on",srcS.size>0);
+  document.querySelectorAll(".mshow").forEach(b=>b.textContent=n?`Show ${n} app${n===1?"":"s"}`:"No apps match");filtTags();if(openMenu)placeMenu()}
+function filtTags(){const q=norm($("mfind").value);document.querySelectorAll("#tagRow .c").forEach(c=>{c.hidden=!!q&&!(c.dataset.tag||"").includes(q)})}
+$("mfind").addEventListener("input",filtTags);
+const STDC={CC:"counting",OA:"operations",NBT:"base-ten",NF:"fractions",MD:"measurement-data",G:"geometry",RP:"ratios",NS:"number-system",EE:"algebra",F:"functions",SP:"statistics"},STDN={PS:"physical-science",LS:"life-science",ESS:"earth-space",ETS:"engineering"},STD3={Civ:"civics",Eco:"economics",Geo:"geography",His:"history"},BND3={"K-2":"k-2","3-5":"grade-3-5","6-8":"middle-school","9-12":"high-school"};
+const gTag=g=>g==="K"?"k":"grade-"+g;
+function stdTags(c){let r;c=String(c);if(r=/^(K|[1-8])\.(CC|OA|NBT|NF|MD|G|RP|NS|EE|F|SP)\./.exec(c))return[gTag(r[1]),STDC[r[2]]];if(r=/^HS([NAFGS])-/.exec(c))return["high-school",{N:"number-system",A:"algebra",F:"functions",G:"geometry",S:"statistics"}[r[1]]];if(r=/^D2\.(Civ|Eco|Geo|His)\.\d+\.(K-2|3-5|6-8|9-12)$/.exec(c))return[BND3[r[2]],STD3[r[1]]];if(r=/^(K-2|3-5)-ETS/.exec(c))return[r[1]==="K-2"?"k-2":"grade-3-5","engineering"];if(r=/^(K|[1-5])-(PS|LS|ESS|ETS)/.exec(c))return[gTag(r[1]),STDN[r[2]]];return[]}
+// Fill in every tag above the ones an app has, plus grades from its standards. Filled-in tags drop once two teachers mark them ✗.
+function fillTree(list,S){for(const a of list){const m=S.get(a.id);if(!m)continue;const add=new Set();
+  if(SUBTAG[a.subj])add.add(SUBTAG[a.subj]);for(const c of a.std||[])for(const t of stdTags(c))if(t)add.add(t);
+  for(const[t,e]of m)if(t!==USE&&e.n>0)add.add(t);
+  const q=[...add];for(let i=0;i<q.length;i++){for(const u of[PARENT[q[i]],BAND[q[i]]])if(u&&!add.has(u)){add.add(u);q.push(u)}}
+  for(const t of add){if(t===USE||DUP.has(t))continue;const e=m.get(t)||{n:0,mine:false};if(e.n>0||(e.no||0)>=2)continue;e.n=1;e.auto=true;m.set(t,e)}}}
+function subjMenu(list,ok,S){const saved=sel;let base;sel=new Set([...saved].filter(t=>!isTree(t)));try{base=list.filter(a=>ok(a,"subj"))}finally{sel=saved}
+  const n=t=>base.filter(a=>{const e=S.get(a.id).get(t);return e&&e.n}).length;
+  const open=new Set();for(const t of sel)if(isTree(t))chain(t).forEach(x=>open.add(x));
+  const row=(t,d,c)=>{const on=sel.has(t);return`<button type="button" class="c sub d${d}${c||on?"":" zero"}" data-area="${esc(t)}" aria-pressed="${on}">${esc(areaName(t))}<small>${c}</small></button>`};
+  const walk=(t,d)=>{const c=n(t);if(d>0&&!c&&!sel.has(t))return"";let h=row(t,d,c);if(open.has(t))for(const k of(KIDS[t]||[]).slice().sort((x,y)=>n(y)-n(x)||x.localeCompare(y)))h+=walk(k,d+1);return h};
+  const none=![...sel].some(isTree)&&subj==="all";
+  $("subjRow").innerHTML=`<button type="button" class="c d0" data-clear="subj" aria-pressed="${none}">All subjects<small>${base.length}</small></button>`+TOP.map(t=>walk(t,0)).join("")+`<p class="note" style="margin:8px 4px 0">Tap a subject to open its domains, then a domain for its skills.</p>`}
+function treeChips(a,m){const L=[...m].filter(([t,e])=>t!==USE&&e.n&&(isTree(t)||GRADE.test(t)));
+  const T=L.filter(([t])=>!GRADE.test(t)).sort((x,y)=>chain(x[0]).join("/").localeCompare(chain(y[0]).join("/"))),G=L.filter(([t])=>GRADE.test(t)).sort((x,y)=>gOrd(x[0])-gOrd(y[0]));
+  return[...T,...G].map(([t,e])=>`<span class="hc${e.auto?" auto":""}"><button type="button" data-tag="${esc(t)}" title="${e.auto?"Filled in from the tag tree or the app's standards":"Added by a teacher"}">#${esc(t)}</button>${e.auto?`<button type="button" class="hn" data-no="${esc(a.id)}" data-t="${esc(t)}" aria-pressed="${!!e.myNo}" aria-label="#${esc(t)} doesn't fit: ${e.no||0}">✗ ${e.no||0}</button>`:""}</span>`).join("")||'<span class="note">None yet.</span>'}
+async function toggleNo(id,t){const k=id+"|"+t,prev={...myV};if(myV[k]===-1)delete myV[k];else{if(Object.keys(myV).length>=500){flash("You've voted 500 times. Take some back to vote on more.");return}myV[k]=-1}
+  render();if(await saveVotes()){if(myV[k]===-1)flash("Noted: #"+t+" doesn't fit. It's removed once two teachers agree.")}else{myV=prev;render()}}
+document.addEventListener("click",e=>{if(openMenu&&!e.target.closest(".mp,.mw")){openMenu="";placeMenu()}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&openMenu){const k=openMenu;openMenu="";placeMenu();const b=document.querySelector('.mb[data-menu="'+k+'"]');if(b)b.focus()}});
+addEventListener("resize",()=>{if(openMenu)placeMenu()});
+function localVotes(w){try{if(w)localStorage.setItem("ss-votes",JSON.stringify({v:myV,how:myHow,rep:myRep,sv:mySV}));else{const d=JSON.parse(localStorage.getItem("ss-votes")||"{}");myV=d.v&&typeof d.v==="object"?d.v:{};myHow=d.how&&typeof d.how==="object"?d.how:{};myRep=d.rep&&typeof d.rep==="object"?d.rep:{};mySV=d.sv&&typeof d.sv==="object"?d.sv:{};votes.set("local",{v:myV,how:myHow,rep:myRep,sv:mySV})}}catch(e){}}
+async function saveVotes(){if(!db){localVotes(true);votes.set("local",{v:myV,how:myHow,rep:myRep,sv:mySV});return true}if(!me){flash("Shared voting isn't connected right now. Try again in a moment.");return false}
+  if(!canWrite){flash("You can browse, but this link doesn't allow voting.");return false}
+  if(busy){flash("One moment, saving your last vote…");return false}busy=true;
+  try{await db.doc("votes/"+me).set({v:myV,how:myHow,rep:myRep,sv:mySV,at:Date.now()});return true}catch(e){flash(e&&e.code==="invalid_argument"?"This link doesn't allow voting.":"Couldn't save that vote. Try again in a moment.");return false}finally{busy=false}}
+function localList(w){try{if(w)localStorage.setItem("ss-mine",JSON.stringify(myList));else{const v=JSON.parse(localStorage.getItem("ss-mine")||"[]");if(Array.isArray(v))myList=v.filter(x=>typeof x==="string").slice(0,300)}}catch(e){}}
+function saveList(){localList(true)}
+function toggleSave(id,force){const has=myList.includes(id);if(force&&has)return;if(has)myList=myList.filter(x=>x!==id);else{if(myList.length>=300){flash("My SweetSuite holds 300 apps.");return}myList=[...myList,id]}render();saveList();if(phoneOn)showPhone();if(!force)flash(has?"Removed from My SweetSuite.":"Saved to My SweetSuite.")}
+async function toggle(id,t){const prev={...myV},prevH={...myHow};
+  if(t===USE){const k=id+"|"+USE,old=myV[k],live=old&&!(typeof old==="number"&&old>1&&Date.now()-old>YEAR);
+    if(live){delete myV[k];delete myHow[id];if(askId===id)askId=null}else{myV[k]=Date.now();askId=id;toggleSave(id,true)}}
+  else{const keys=Object.keys(myV).filter(k=>k.startsWith(id+"|")&&canon(norm(k.slice(id.length+1)))===t);
+  if(keys.length)keys.forEach(k=>delete myV[k]);else{if(Object.keys(myV).length>=500){flash("You've added 500 tags. Remove some to add more.");return}myV[id+"|"+t]=1}}
+  render();if(!(await saveVotes())){myV=prev;myHow=prevH;askId=null;render()}}
+async function toggleSV(id,c,d,quiet){c=normStd(c);if(!c||(d!==1&&d!==-1))return;const k=id+"|"+c,prev={...mySV};
+  if(mySV[k]===d){if(quiet){flash("You've already suggested "+c+" for this app.");return}delete mySV[k]}else{if(!(k in mySV)&&Object.keys(mySV).length>=300){flash("You've voted on 300 standards. Take some back to vote on more.");return}mySV[k]=d}
+  render();if(await saveVotes()){if(quiet)flash("Suggested "+c+". Other teachers can tap ✓ or ✗ on it.")}else{mySV=prev;render()}}
+function howLine(h){if(!h)return"";const tot=Object.values(h).reduce((a,b)=>a+b,0);if(!tot)return"";return"Most used for: "+HOW.filter(([k])=>h[k]).sort((x,y)=>h[y[0]]-h[x[0]]).slice(0,2).map(([k,l])=>l.toLowerCase()+" "+Math.round(100*h[k]/tot)+"%").join(" · ")}
+async function setHow(id,k){const prev={...myHow};if(myHow[id]===k)delete myHow[id];else myHow[id]=k;askId=null;render();if(await saveVotes())flash("Thanks. This helps the next teacher.");else{myHow=prev;render()}}
+async function report(id){if(myRep[id]){flash("You've already reported this app. The catalog owner will check it.");return}const prev={...myRep};myRep[id]=Date.now();if(await saveVotes())flash("Reported. The catalog owner will check this app. Reports never count against it.");else myRep=prev}
+
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.menu){openMenu=openMenu===b.dataset.menu?"":b.dataset.menu;placeMenu();if(openMenu==="tag"&&innerWidth>600)$("mfind").focus();return}
+  if(b.dataset.clear){const k=b.dataset.clear;if(k==="subj"){subj="all";for(const t of[...sel])if(AREAS.has(t))sel.delete(t)}else if(k==="typ")typS.clear();else if(k==="src")srcS.clear();else if(k==="grade"){for(const t of[...sel])if(GRADE.test(t))sel.delete(t)}else{for(const t of[...sel])if(!GRADE.test(t)&&!AREAS.has(t))sel.delete(t)}render();return}
+  if(b.classList.contains("mdone")||b.classList.contains("mshow")){openMenu="";placeMenu();return}
+  if(b.dataset.area&&many(e)){const t=b.dataset.area,ch=chain(t);if(sel.has(t)){sel.delete(t);if(![...sel].some(isTree)&&PARENT[t]&&isTree(PARENT[t]))sel.add(PARENT[t])}else{for(const x of[...sel])if(isTree(x)&&(ch.includes(x)||chain(x).includes(t)))sel.delete(x);sel.add(t)}render();return}
+  if(b.dataset.area){const t=b.dataset.area,ch=chain(t);if(sel.has(t)){sel.delete(t);if(PARENT[t]&&isTree(PARENT[t]))sel.add(PARENT[t])}else{for(const x of[...sel])if(isTree(x)&&!ch.includes(x))sel.delete(x);for(const x of ch)sel.delete(x);sel.add(t)}render();return}
+  if(b.dataset.no){toggleNo(b.dataset.no,b.dataset.t);return}
+  if(b.dataset.fw){fw=b.dataset.fw;std="";render();return}
+  if(b.dataset.sv){toggleSV(b.dataset.sv,b.dataset.c,+b.dataset.d);return}
+  if("std" in b.dataset){const k=b.dataset.std;if(k&&NODE[k])fw=NODE[k].r;std=k;if(view!=="all")setView("all");else{render();if(!b.closest(".rows"))document.getElementById("stdBox").scrollIntoView({behavior:"smooth",block:"start"})}return}
+  if(b.dataset.vote){toggle(b.dataset.vote,b.dataset.t);return}
+  if(b.dataset.group){groupBy=b.dataset.group;render();return}
+  if(b.dataset.how){setHow(b.dataset.how,b.dataset.k);return}
+  if(b.dataset.noask){askId=null;render();return}
+  if(b.dataset.rep){report(b.dataset.rep);return}
+  if(b.dataset.subj){subj=b.dataset.subj;render();if(!b.closest(".rows"))window.scrollTo({top:0,behavior:"smooth"});return}
+  if(b.dataset.typ){const v=b.dataset.typ,inM=b.closest(".mp"),mm=inM&&v!=="all"&&many(e);if(v==="all")typS.clear();else if(mm){typS.has(v)?typS.delete(v):typS.add(v)}else if(inM&&typS.size===1&&typS.has(v))typS.clear();else typS=new Set([v]);render();if(inM){if(!mm){openMenu="";placeMenu()}return}if(!b.closest(".rows"))window.scrollTo({top:0,behavior:"smooth"});return}
+  if(b.dataset.save){toggleSave(b.dataset.save);return}
+  if(b.id==="myBtn"){setView(view==="mine"?"all":"mine");return}
+  if(b.id==="howBtn"){setView(view==="how"?"all":"how");return}
+  if(b.id==="backBtn"){setView("all");return}
+  if(b.id==="allBtn"){setView("all");return}
+  if(b.id==="launchBtn"){setView("apps");return}
+  if(b.id==="ledit"){setView("mine");return}
+  if(b.id==="phoneBtn"){phoneOn=!phoneOn;showPhone();return}
+  if(b.id==="pcopy"){const i=$("plinkIn");navigator.clipboard.writeText(i.value).then(()=>flash("Link copied. Text or email it to your phone."),()=>{i.select();flash("Copy isn't allowed here. The link is selected, so copy it yourself.")});return}
+  if(b.id==="copyBtn"){const L=apps().filter(a=>myList.includes(a.id)).sort((x,y)=>myList.indexOf(x.id)-myList.indexOf(y.id));const txt="My SweetSuite\n"+L.map(a=>`• ${a.t}: ${a.url}`).join("\n");navigator.clipboard.writeText(txt).then(()=>flash("Copied "+L.length+" apps with links."),()=>flash("Copy isn't allowed here. Select the titles instead."));return}
+  if(b.dataset.tag){const t=b.dataset.tag;if(b.closest(".mp")&&!many(e)&&!sel.has(t)){const g=GRADE.test(t);for(const x of[...sel])if(g?GRADE.test(x):!GRADE.test(x)&&!isTree(x))sel.delete(x)}sel.has(t)?sel.delete(t):sel.add(t);render();if(!b.closest(".rows"))window.scrollTo({top:0,behavior:"smooth"});return}
+  if(b.dataset.un){sel.delete(b.dataset.un);render();return}
+  if(b.dataset.src){const v=b.dataset.src,mm=v!=="all"&&many(e);if(v==="all")srcS.clear();else if(mm){srcS.has(v)?srcS.delete(v):srcS.add(v)}else if(srcS.size===1&&srcS.has(v))srcS.clear();else srcS=new Set([v]);render();if(!mm){openMenu="";placeMenu()}return}
+  if(b.id==="moreBtn"){showAll=!showAll;render()}});
+document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset.add)return;e.preventDefault();const t=norm(f.querySelector("input").value);
+  if(!t){flash("Tags use letters, numbers and dashes, like #grade-3.");return}if(/(^|-)(student|kid)s?-?name/.test(t)){flash("Please keep student information out of tags.");return}
+  const id=f.dataset.add,c=canon(t);if(DUP.has(c)){flash("#"+c+" is already covered by the Subject and Type menus, so it isn't needed as a tag.");return}const m=scores(apps()).get(id);if(m&&m.get(c)&&m.get(c).mine){flash("You've already tagged it #"+c+".");return}
+  if(m&&m.get(c))flash("#"+c+" was already there, so your tag joins the others.");toggle(id,c)});
+document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset.addstd)return;e.preventDefault();const i=f.querySelector("input"),c=normStd(i.value);
+  if(!c){flash("Use a code like 3.NF.A.1 (Common Core math), 3-PS2-1 (NGSS) or D2.His.2.3-5 (C3 social studies).");return}toggleSV(f.dataset.addstd,c,1,true)});
+$("sform").addEventListener("submit",e=>{e.preventDefault();const q=$("q");const parts=q.value.split(/\s+/);const keep=[];for(const p of parts){if(p.startsWith("#")&&norm(p))sel.add(canon(norm(p)));else if(p)keep.push(p)}q.value=keep.join(" ");render()});
+function setView(v){view=v;try{history.replaceState(null,"",v==="mine"?"#my-sweetsuite":v==="how"?"#how-to":v==="apps"?"#my-apps":v==="add"?"#add-app":location.pathname+location.search)}catch(e){}render();window.scrollTo({top:0,behavior:"smooth"})}
+const hv=()=>location.hash==="#my-sweetsuite"?"mine":location.hash==="#how-to"?"how":location.hash==="#my-apps"?"apps":location.hash==="#add-app"?"add":"all";
+window.addEventListener("hashchange",()=>{view=hv();render()});
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:"smooth"})});
+$("q").addEventListener("input",()=>{clearTimeout(render.t);render.t=setTimeout(render,120)});
+
+$("subForm").addEventListener("submit",async e=>{e.preventDefault();
+  if(!db||!me||!canWrite){flash("Adding apps turns on once shared voting is connected. Try again in a moment.","subMsg");return}
+  const url=$("sU").value.trim();if(!okUrl(url)){flash("Use a full link that starts with https://","subMsg");return}
+  const mine=subs.get(me),list=Array.isArray(mine&&mine.apps)?[...mine.apps]:[];if(list.length>=20){flash("You've added 20 apps, which is the limit for now.","subMsg");return}
+  if(apps().some(a=>a.url.replace(/\/$/,"")===url.replace(/\/$/,""))){flash("That app is already in SweetSuite. Search for it and add your tags.","subMsg");return}
+  const stdIn=formStd.map(normStd).filter(Boolean).slice(0,8);
+  list.push({std:stdIn,t:$("sT").value.trim().slice(0,60),url,d:$("sD").value.trim().slice(0,200),s:$("sS").value.trim().slice(0,60),tags:$("sG").value.split(/[\s,]+/).map(norm).filter(Boolean).slice(0,8),at:Date.now()});
+  try{await db.doc("subs/"+me).set({apps:list});e.target.reset();formStd=[];drawFormStd();srcS.clear();flash("Added. Thank you!","subMsg")}catch(err){flash("Couldn't add it right now. Try again in a moment.","subMsg")}});
+
+// Owner-only tag cleanup (writes meta/tags; the database lets only listed owners change it)
+async function saveMeta(next,msg){try{await db.doc("meta/tags").set(next);meta=next;flash(msg,"aiMsg");showMeta();render();return true}catch(e){flash("Couldn't save that change. Check that your voter ID is in ss_admins.","aiMsg");return false}}
+function showMeta(){const M=Object.entries(meta.map||{}),H=meta.hidden||[];
+  $("aiOut").innerHTML=(M.length?`<h3 style="margin-top:14px;font-size:18px">Merged tags</h3>`+M.map(([f,t])=>`<div class="prop"><span>#${esc(f)} → <b>#${esc(t)}</b></span><div class="a"><button data-unm="${esc(f)}">Undo</button></div></div>`).join(""):"")+
+   (H.length?`<h3 style="margin-top:14px;font-size:18px">Hidden tags</h3>`+H.map(t=>`<div class="prop"><span>#${esc(t)}</span><div class="a"><button data-unh="${esc(t)}">Show again</button></div></div>`).join(""):"")}
+$("mergeForm").addEventListener("submit",e=>{e.preventDefault();const to=norm($("mTo").value),from=$("mFrom").value.split(/[\s,]+/).map(norm).filter(t=>t&&t!==to);
+  if(!to||!from.length){flash("Type the tags to merge and the one tag to keep.","aiMsg");return}
+  const next={map:{...(meta.map||{})},hidden:[...(meta.hidden||[])]};for(const t of from)next.map[t]=to;delete next.map[to];
+  saveMeta(next,"Merged "+from.map(t=>"#"+t).join(", ")+" into #"+to+".").then(ok=>{if(ok)e.target.reset()})});
+$("hideForm").addEventListener("submit",e=>{e.preventDefault();const t=norm($("hTag").value);if(!t)return;
+  const next={map:{...(meta.map||{})},hidden:[...new Set([...(meta.hidden||[]),t])]};saveMeta(next,"#"+t+" is hidden.").then(ok=>{if(ok)e.target.reset()})});
+$("aiOut").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const next={map:{...(meta.map||{})},hidden:[...(meta.hidden||[])]};
+  if(b.dataset.unm){delete next.map[b.dataset.unm];saveMeta(next,"Merge undone.")}
+  if(b.dataset.unh){next.hidden=next.hidden.filter(t=>t!==b.dataset.unh);saveMeta(next,"#"+b.dataset.unh+" shows again.")}});
+
+// ---- Tag autocomplete ----
+const SYN={civic:"civics",government:"civics",gov:"civics",oregon:"westward-expansion",pioneer:"westward-expansion",sim:"history-sim",kindergarten:"k-2",kinder:"k-2",k:"k-2","1st":"k-2",first:"k-2","2nd":"k-2",second:"k-2","3rd":"grade-3-5",third:"grade-3-5","4th":"grade-3-5",fourth:"grade-3-5","5th":"grade-3-5",fifth:"grade-3-5",elementary:"grade-3-5","6th":"middle-school",sixth:"middle-school","7th":"middle-school",seventh:"middle-school","8th":"middle-school",eighth:"middle-school",ms:"middle-school","9th":"high-school","10th":"high-school","11th":"high-school","12th":"high-school",hs:"high-school",sped:"special-ed",iep:"special-ed",speech:"slp",nonverbal:"aac",coins:"money",cash:"money",fraction:"fractions",timers:"timer",games:"review-game",game:"review-game",print:"printable",worksheet:"worksheets",sub:"sub-plans",substitute:"sub-plans",recess:"brain-break",break:"brain-break",quiet:"noise-level",noise:"noise-level",behaviour:"behavior",pbis:"pbis",favorite:"i-use-it",use:"i-use-it",used:"i-use-it"};
+function lev(a,b){if(Math.abs(a.length-b.length)>2)return 9;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
+function suggest(raw,exclude){const q=norm(raw);if(!q)return TAGS.slice().sort((a,b)=>b[1]-a[1]).filter(([t])=>!exclude.has(t)).slice(0,8).map(([t,n])=>({t,n}));
+  const cnt=new Map(TAGS),best=new Map();const put=(t,sc,via)=>{t=canon(t);if(!cnt.has(t)||exclude.has(t))return;const o=best.get(t);if(!o||sc>o.sc)best.set(t,{t,n:cnt.get(t),sc,via})};
+  const qs=q.replace(/-/g,"");
+  for(const[t]of TAGS){const ts=t.replace(/-/g,"");if(t===q||ts===qs)put(t,1000);else if(t.startsWith(q)||ts.startsWith(qs))put(t,600);else if(t.split("-").some(w=>w.startsWith(q)))put(t,420);else if(ts.includes(qs)&&q.length>=3)put(t,250);else if(q.length>=4&&lev(q,t.slice(0,q.length+1))<=1)put(t,160,"close spelling");else if(q.length>=5&&lev(q,t)<=2)put(t,120,"close spelling")}
+  for(const k in(meta.map||{}))if(k.startsWith(q))put(meta.map[k],520,"#"+k);
+  for(const w of q.split("-")){if(SYN[w])put(SYN[w],q===w?560:380,w);if(w.length>=3)for(const k in SYN)if(k.startsWith(w)&&k!==w)put(SYN[k],300,k)}
+  return[...best.values()].sort((a,b)=>b.sc-a.sc||b.n-a.n||a.t.localeCompare(b.t)).slice(0,8)}
+const ac=$("ac");let acIn=null,acOpts=[],acI=-1;
+function tokenOf(inp){if(inp.dataset.ac==="add")return{tok:inp.value,start:0,end:inp.value.length};const v=inp.value,c=inp.selectionStart??v.length;let st=c;while(st>0&&!/\s/.test(v[st-1]))st--;let en=c;while(en<v.length&&!/\s/.test(v[en]))en++;return{tok:v.slice(st,en),start:st,end:en}}
+function acOpen(inp){acIn=inp;const{tok}=tokenOf(inp);const isTag=inp.dataset.ac==="add"||tok.startsWith("#");const word=tok.replace(/^#/,"");
+  if(inp.dataset.ac==="search"&&!isTag&&word.length<2){acClose();return}
+  if(inp.dataset.ac==="search"&&tok==="#"){acOpts=suggest("",sel)}else acOpts=suggest(word,inp.dataset.ac==="search"?sel:new Set());
+  if(!acOpts.length){acClose();return}
+  acI=isTag&&word?0:-1;
+  ac.innerHTML=`<div class="h">${isTag?"Tags":"Tags matching “"+esc(word)+"”"}</div>`+acOpts.map((o,i)=>`<div class="o" role="option" id="aco${i}" data-i="${i}" aria-selected="${i===acI}"><span><b>#${esc(lab(o.t))}</b>${o.via?` <span class="via">from ${esc(o.via)}</span>`:""}</span><small>${o.n} app${o.n===1?"":"s"}</small></div>`).join("")+`<div class="k">↑ ↓ to choose · Enter or Tab to add · Esc to close</div>`;
+  const r=inp.getBoundingClientRect();const w=Math.max(r.width,260);ac.style.width=Math.min(w,innerWidth-16)+"px";ac.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+"px";ac.style.top=(r.bottom+6)+"px";
+  ac.classList.add("on");inp.setAttribute("aria-expanded","true");hl()}
+function acClose(){ac.classList.remove("on");acOpts=[];acI=-1;if(acIn)acIn.setAttribute("aria-expanded","false")}
+function hl(){ac.querySelectorAll(".o").forEach((el,i)=>el.setAttribute("aria-selected",i===acI));if(acIn)acI>=0?acIn.setAttribute("aria-activedescendant","aco"+acI):acIn.removeAttribute("aria-activedescendant");const el=$("aco"+acI);if(el)el.scrollIntoView({block:"nearest"})}
+function acPick(i){const o=acOpts[i];if(!o||!acIn)return;const inp=acIn;
+  if(inp.dataset.ac==="search"){const{start,end}=tokenOf(inp);inp.value=(inp.value.slice(0,start)+inp.value.slice(end)).replace(/\s+/g," ").trim();sel.add(o.t);acClose();render();inp.focus()}
+  else{inp.value="#"+o.t;acClose();inp.form.requestSubmit()}}
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset&&t.dataset.ac)acOpen(t)});
+document.addEventListener("focusin",e=>{const t=e.target;if(t.dataset&&t.dataset.ac&&t.dataset.ac==="add")acOpen(t)});
+document.addEventListener("keydown",e=>{const t=e.target;if(!t.dataset||!t.dataset.ac||!ac.classList.contains("on"))return;
+  if(e.key==="ArrowDown"){e.preventDefault();acI=(acI+1)%acOpts.length;hl()}else if(e.key==="ArrowUp"){e.preventDefault();acI=acI<=0?acOpts.length-1:acI-1;hl()}
+  else if((e.key==="Enter"||e.key==="Tab")&&acI>=0){e.preventDefault();acPick(acI)}else if(e.key==="Escape"){acClose()}});
+ac.addEventListener("mousedown",e=>{const o=e.target.closest(".o");if(o){e.preventDefault();acPick(+o.dataset.i)}});
+document.addEventListener("focusout",e=>{if(e.target===acIn)setTimeout(()=>{if(document.activeElement!==acIn)acClose()},120)});
+addEventListener("resize",acClose);addEventListener("scroll",()=>{if(acIn&&ac.classList.contains("on"))acOpen(acIn)},{passive:true});
+
+// ---- Add-standard picker: the same drill-down as the Standards panel, ending at the exact standard ----
+// Common Core K-5: standard numbers in each cluster (A B C D in order; numbers run on across clusters in a domain)
+const CCN={K:{CC:"1-3 4-5 6-7",OA:"1-5",NBT:"1",MD:"1-2 3",G:"1-3 4-6"},"1":{OA:"1-2 3-4 5-6 7-8",NBT:"1 2-3 4-6",MD:"1-2 3 4",G:"1-3"},"2":{OA:"1 2 3-4",NBT:"1-4 5-9",MD:"1-4 5-6 7-8 9-10",G:"1-3"},"3":{OA:"1-4 5-6 7 8-9",NBT:"1-3",NF:"1-3",MD:"1-2 3-4 5-7 8",G:"1-2"},"4":{OA:"1-3 4 5",NBT:"1-3 4-6",NF:"1-2 3-4 5-7",MD:"1-3 4 5-7",G:"1-3"},"5":{OA:"1-2 3",NBT:"1-4 5-7",NF:"1-2 3-7",MD:"1 2 3-5",G:"1-2 3-4"}};
+Object.assign(CCN,{"6":{RP:"1-3",NS:"1 2-4 5-8",EE:"1-4 5-8 9",G:"1-4",SP:"1-3 4-5"},"7":{RP:"1-3",NS:"1-3",EE:"1-2 3-4",G:"1-3 4-6",SP:"1-2 3-4 5-8"},"8":{NS:"1-2",EE:"1-4 5-6 7-8",F:"1-3 4-5",G:"1-5 6-8 9",SP:"1-4"}});
+const CCH={"HSN-RN":"1-2 3","HSN-Q":"1-3","HSN-CN":"1-3 4-6 7-9","HSN-VM":"1-3 4-5 6-12","HSA-SSE":"1-2 3-4","HSA-APR":"1 2-3 4-5 6-7","HSA-CED":"1-4","HSA-REI":"1-2 3-4 5-9 10-12","HSF-IF":"1-3 4-6 7-9","HSF-BF":"1-2 3-5","HSF-LE":"1-4 5","HSF-TF":"1-4 5-7 8-9","HSG-CO":"1-5 6-8 9-11 12-13","HSG-SRT":"1-3 4-5 6-8 9-11","HSG-C":"1-4 5","HSG-GPE":"1-3 4-7","HSG-GMD":"1-3 4","HSG-MG":"1-3","HSS-ID":"1-4 5-6 7-9","HSS-IC":"1-2 3-6","HSS-CP":"1-5 6-9","HSS-MD":"1-4 5-7"};
+// NGSS K-5: performance expectations in each topic
+const NGC={"K-PS2":2,"K-PS3":2,"K-LS1":1,"K-ESS2":2,"K-ESS3":3,"1-PS4":4,"1-LS1":2,"1-LS3":1,"1-ESS1":2,"2-PS1":4,"2-LS2":2,"2-LS4":1,"2-ESS1":1,"2-ESS2":3,"3-PS2":4,"3-LS1":1,"3-LS2":1,"3-LS3":2,"3-LS4":4,"3-ESS2":2,"3-ESS3":1,"4-PS3":4,"4-PS4":3,"4-LS1":2,"4-ESS1":1,"4-ESS2":2,"4-ESS3":2,"5-PS1":4,"5-PS2":1,"5-PS3":1,"5-LS1":1,"5-LS2":1,"5-ESS1":2,"5-ESS2":2,"5-ESS3":1,"K-2-ETS1":3,"3-5-ETS1":3};
+function leafCodes(k){const x=NODE[k],o=[];if(!x)return o;
+  if(x.r==="cc"){const pr=k.split("."),L=pr[pr.length-1],r=(k.startsWith("HS")?(CCH[pr[0]]||""):((CCN[pr[0]]||{})[pr[1]]||"")).split(" ")["ABCD".indexOf(L)];if(!r)return o;const[lo,hi]=r.split("-").map(Number);for(let i=lo;i<=(hi||lo);i++)o.push(k+"."+i);return o}
+  if(x.r==="ng"){for(let i=1;i<=(NGC[k]||1);i++)o.push(k+"-"+i);return o}
+  const m=/^s:(K-2|3-5|6-8|9-12):(Civ|Eco|Geo|His):(\d+)$/.exec(k);if(!m)return o;const t=C3D[m[2]][1][+m[3]];for(let i=t[1];i<=t[2];i++)o.push("D2."+m[2]+"."+i+"."+m[1]);return o}
+const RN={cc:"Math",ng:"Science",c3:"Social studies"};
+const pathOf=c=>{const k=nodeOf(c);if(!k)return"";const p=[];for(let x=NODE[k];x&&x.up;x=NODE[x.up])p.unshift(x.n);return[RN[NODE[k].r],...p].join(" › ")};
+let formStd=[];const P={to:"",fw:"cc",at:"",code:"",have:new Set()};const dlg=$("spk");
+function drawFormStd(){const L=$("sCList"),b=$("sCBtn");if(!L||!b)return;
+  L.innerHTML=formStd.map(c=>`<span class="pchip"><span><b>${esc(c)}</b><br><small>${esc(pathOf(c))}</small></span><button type="button" data-fsx="${esc(c)}" aria-label="Remove ${esc(c)}">✕</button></span>`).join("");
+  b.textContent=formStd.length?"+ Add another standard":"+ Add standard";b.hidden=formStd.length>=8}
+function openPick(to){P.to=to;P.code="";let name;
+  if(to==="form"){if(formStd.length>=8){flash("8 standards is the limit for one app.","subMsg");return}P.have=new Set(formStd);name=$("sT").value.trim()||"the app you're adding"}
+  else{const a=applyStd(apps()).find(x=>x.id===to);if(!a)return;name=a.t;P.have=new Set((a.stdInfo||[]).filter(s=>s.keep||s.mine===1).map(s=>s.c))}
+  $("spkFor").textContent="For "+name+". Narrow it down the same way you filter apps, then pick the exact standard.";
+  if(std&&NODE[std]){P.fw=NODE[std].r;P.at=std}else{P.fw=fw;P.at=""}
+  pkDraw();try{dlg.showModal()}catch(e){dlg.setAttribute("open","")}}
+function pkDraw(){const root=P.fw;if(P.at&&(!NODE[P.at]||NODE[P.at].r!==root))P.at="";const cur=P.at||root,node=NODE[cur],path=[];for(let x=node;x;x=NODE[x.up])path.unshift(x);
+  const rn=root==="cc"?"All K–12 math":root==="ng"?"All K–5 science":"All K–12 social studies";
+  const cr=path.map((x,i)=>i===path.length-1&&i>0?`<b>${esc(x.n)}</b>`:`<button type="button" data-pn="${esc(x.k===root?"":x.k)}">${esc(i===0?rn:x.n)}</button>`).join("<span>›</span>");
+  let h=`<span class="fwt" role="group" aria-label="Standards set">${[["cc","Common Core math"],["ng","NGSS science"],["c3","C3 social studies"]].map(([k,l])=>`<button type="button" data-pfw="${k}" aria-pressed="${root===k}">${l}</button>`).join("")}</span><nav class="crumb" aria-label="Standard path" style="margin-top:12px">${cr}</nav>`;
+  if(node.kids.length){const d=path.length;
+    h+=`<p class="pstep">${!NODE[node.kids[0]].kids.length?(root==="cc"?"Pick a cluster":"Pick a topic"):d===1?(root==="c3"?"Pick a grade band":root==="cc"?"Pick a grade, or High school":"Pick a grade"):cur==="c:HS"?"Pick a course area":root==="cc"?"Pick a domain":"Pick a discipline"}</p><div class="stdg">${node.kids.map(k=>{const x=NODE[k];return`<button type="button" class="sc" data-pn="${esc(k)}"><b>${esc(x.n)}</b><small>${esc(x.s)}</small></button>`}).join("")}</div>`}
+  else{const btn=(c,label)=>{const had=P.have.has(c);return`<button type="button" class="pcode" data-pc="${esc(c)}" aria-pressed="${P.code===c}"${had?" disabled":""}>${label?esc(label)+`<small>${esc(c)}${had?" · already added":""}</small>`:esc(c)+(had?"<small>already added</small>":"")}</button>`};
+    h+=`<p class="pstep">Pick the exact standard${root==="cc"?", or the whole cluster":""}</p><div class="pcodes">${leafCodes(cur).map(c=>btn(c)).join("")}${root==="cc"?btn(cur,"Whole cluster"):""}</div>`}
+  h+=`<form class="add ptype" data-ptype="1"><input placeholder="Know the code? 3.NF.A.1, 3-PS2-1, D2.His.2.3-5" maxlength="16" autocomplete="off" aria-label="Type a standard code"><button>Find</button></form>`;
+  $("spkBody").innerHTML=h;
+  $("spkSel").innerHTML=P.code?`<b>${esc(P.code)}</b><br><span class="note">${esc(pathOf(P.code))}</span>`:`<span class="note">Narrow it down, then pick the exact standard.</span>`;
+  $("spkAdd").disabled=!P.code;$("spkAdd").textContent=P.code?"Add "+P.code:"Add"}
+function pkAdd(){const c=P.code;if(!c)return;dlg.close();
+  if(P.to==="form"){if(!formStd.includes(c))formStd.push(c);drawFormStd();flash("Added "+c+". Add another, or finish the form.","subMsg")}
+  else toggleSV(P.to,c,1,true)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.id==="addBtn"){setView(view==="add"?"all":"add");return}
+  if(b.dataset.goall){setView("all");return}
+  if(b.dataset.pick){openPick(b.dataset.pick);return}
+  if(b.dataset.fsx){formStd=formStd.filter(x=>x!==b.dataset.fsx);drawFormStd();return}
+  if(!b.closest("#spk"))return;
+  if(b.dataset.pfw){P.fw=b.dataset.pfw;P.at="";pkDraw();return}
+  if("pn" in b.dataset){P.at=b.dataset.pn;pkDraw();$("spkBody").scrollTop=0;return}
+  if(b.dataset.pc){P.code=P.code===b.dataset.pc?"":b.dataset.pc;pkDraw();return}
+  if(b.dataset.pk==="close"){dlg.close();return}
+  if(b.id==="spkAdd")pkAdd()});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset.ptype)return;e.preventDefault();const c=normStd(f.querySelector("input").value);
+  if(!c){$("spkSel").innerHTML=`<span class="note" style="color:var(--rasp2)">SweetSuite doesn't know that code. Try 3.NF.A.1, 3-PS2-1 or D2.His.2.3-5, or narrow it down above.</span>`;return}
+  const k=nodeOf(c);P.fw=NODE[k].r;P.at=k;P.code=P.have.has(c)?"":c;pkDraw();if(P.have.has(c))$("spkSel").innerHTML=`<span class="note">${esc(c)} is already on this app.</span>`});
+drawFormStd();
+{const touch=matchMedia("(hover: none)").matches;document.querySelectorAll(".mp .mph").forEach(h=>{const tg=!!h.closest("#mp-tag");h.insertAdjacentHTML("afterend",`<p class="mhint">${touch?"Tap to pick as many as you like.":"Hold <b>Ctrl</b> (<b>⌘</b> on a Mac) and click to pick several."} ${tg?"Apps must have every tag you pick.":"Apps that match any of your picks show."}</p>`)})}
+
+localList(false);localVotes(false);render();
+
+// ---- Shared voting on Supabase ----
+// A small adapter with the same doc/collection calls the page already uses.
+// Without keys in config.js the page runs in demo mode: everything works, kept in this browser.
+async function connect(){const C=window.SWEETSUITE||{};if(!C.supabaseUrl||!C.supabaseKey)return null;
+  const{createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+  const sb=createClient(C.supabaseUrl,C.supabaseKey,{auth:{persistSession:true,autoRefreshToken:true}});
+  let{data:{session}}=await sb.auth.getSession();
+  if(!session){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
+  const uid=session.user.id,rows=new Map(),L=new Set();let ready=false;
+  const snap=l=>{const m={fromCache:false};if(l.id!=null){const d=rows.get(l.c+"/"+l.id);return{exists:d!==undefined,data:()=>d,metadata:m}}
+    const docs=[];for(const[k,d]of rows){const i=k.indexOf("/");if(k.slice(0,i)===l.c)docs.push({id:k.slice(i+1),exists:true,data:()=>d})}return{docs,metadata:m}};
+  const tell=()=>{if(ready)for(const l of L){try{l.fn(snap(l))}catch(e){console.error(e)}}};
+  async function load(){const got=new Map();for(let from=0;;from+=1000){const{data,error}=await sb.from("ss_docs").select("coll,id,data").range(from,from+999);if(error)throw error;for(const r of data)got.set(r.coll+"/"+r.id,r.data);if(data.length<1000)break}
+    rows.clear();for(const[k,v]of got)rows.set(k,v);ready=true;tell()}
+  const fail=e=>{console.error(e);for(const l of L)if(l.err)l.err(e)};
+  const listen=(c,id,fn,err)=>{const l={c,id,fn,err};L.add(l);if(ready)fn(snap(l));return()=>L.delete(l)};
+  const split=p=>{const i=p.indexOf("/");return[p.slice(0,i),p.slice(i+1)]};
+  const db={doc:p=>{const[c,id]=split(p);return{
+      set:async d=>{const{error}=await sb.from("ss_docs").upsert({coll:c,id,owner:uid,data:d});if(error)throw error;rows.set(c+"/"+id,d);tell()},
+      onSnapshot:(fn,err)=>listen(c,id,fn,err)}},
+    collection:c=>({onSnapshot:(fn,err)=>listen(c,null,fn,err)})};
+  sb.channel("ss-docs").on("postgres_changes",{event:"*",schema:"public",table:"ss_docs"},p=>{const r=p.new;if(r&&r.coll&&r.data){rows.set(r.coll+"/"+r.id,r.data);tell()}}).subscribe();
+  setInterval(()=>{if(!document.hidden)load().catch(()=>{})},60000);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)load().catch(()=>{})});
+  let admin=false;try{const r=await sb.rpc("ss_is_admin");admin=r.data===true}catch(e){}
+  load().catch(fail);
+  return{db,uid,admin}}
+
+(async()=>{
+  let c=null;try{c=await connect()}catch(e){console.error(e);$("dbnote").textContent="Shared votes can't be reached right now, so your taps stay on this device.";return}
+  if(!c){$("dbnote").textContent="Demo mode: your taps and saves stay on this device until shared voting is connected.";return}
+  db=c.db;me=c.uid;isOwner=c.admin;canWrite=true;
+  $("voterId").textContent="Your voter ID: "+me;
+  // Carry taps made before connecting into the shared record
+  const pre={v:myV,how:myHow,rep:myRep,sv:mySV},hadLocal=Object.keys(myV).length+Object.keys(mySV).length>0;let first=true;
+  $("dbnote").textContent="Your votes are shared with everyone on SweetSuite.";
+  const timer=setTimeout(()=>{$("dbnote").textContent="Shared votes can't be reached yet; showing starter tags."},10000);
+  const done=s=>{if(!s.metadata.fromCache)clearTimeout(timer)};
+  const fail=()=>{clearTimeout(timer);$("dbnote").textContent="Shared votes are unavailable right now."};
+  db.collection("votes").onSnapshot(s=>{done(s);votes=new Map(s.docs.filter(d=>d.exists).map(d=>[d.id,d.data()||{}]));const mine=votes.get(me);
+    if(first&&!mine&&hadLocal){first=false;myV=pre.v;myHow=pre.how;myRep=pre.rep;mySV=pre.sv;saveVotes();return}first=false;
+    if(!busy){myV={...((mine&&mine.v)||{})};myHow={...((mine&&mine.how)||{})};myRep={...((mine&&mine.rep)||{})};mySV={...((mine&&mine.sv)||{})}}render()},fail);
+  db.collection("subs").onSnapshot(s=>{subs=new Map(s.docs.filter(d=>d.exists).map(d=>[d.id,d.data()||{}]));render()},fail);
+  db.doc("meta/tags").onSnapshot(s=>{const d=s.exists?s.data():null;meta={map:(d&&typeof d.map==="object"&&d.map)||{},hidden:(d&&Array.isArray(d.hidden)&&d.hidden)||[]};render();if(isOwner)showMeta()},fail);
+  if(isOwner)$("aiPanel").style.display="block";
+})();
+}
+</script>
+</body></html>

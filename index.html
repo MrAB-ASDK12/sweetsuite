@@ -188,6 +188,7 @@ body[data-view=mine] .stdp{display:none}
 <section class="band rows"><div class="wrap">
   <div class="stdp" id="stdBox"></div>
   <div class="mbar" id="mbar" role="group" aria-label="Filters">
+    <span class="mw stdw"><button type="button" class="mb" id="stdTog" aria-expanded="false" aria-controls="stdBox">Standards ▾</button></span>
     <span class="mw"><button type="button" class="mb" data-menu="subj" aria-expanded="false" aria-controls="mp-subj">Subject ▾</button><button type="button" class="mclr" data-clear="subj" hidden aria-label="Clear subject">✕</button></span>
     <span class="mw"><button type="button" class="mb" data-menu="typ" aria-expanded="false" aria-controls="mp-typ">Type ▾</button><button type="button" class="mclr" data-clear="typ" hidden aria-label="Clear type">✕</button></span>
     <span class="mw"><button type="button" class="mb" data-menu="grade" aria-expanded="false" aria-controls="mp-grade">Grade ▾</button><button type="button" class="mclr" data-clear="grade" hidden aria-label="Clear grade">✕</button></span>
@@ -456,6 +457,12 @@ footer{padding-bottom:40px}
     </div>
   </div>
 </div></section>
+<nav class="tabs" aria-label="SweetSuite sections">
+  <button type="button" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Apps</button>
+  <button type="button" data-tab="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.1 1.1 5.9L12 16.6l-5.3 2.9 1.1-5.9L3.4 9.5l6-.8z"/></svg>My SweetSuite<b id="tabN">0</b></button>
+  <button type="button" data-tab="add"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v9M7.5 12h9"/></svg>Add an app</button>
+  <button type="button" data-tab="how"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.4M12 16.8v.2"/></svg>How to use</button>
+</nav>
 <footer class="band" style="padding-top:0"><div class="wrap note">SweetSuite links to apps where they live and sends visitors to their makers. Listings from teacher.dev, Teacher Hive, classic libraries (PhET, NCTM Illuminations, the Internet Archive), education sites (iCivics, Mission US, Gapminder) and indie makers link to their public pages; descriptions are short summaries. Prototype by Aaron Atwood-Blaine. <span id="voterId" style="display:block;margin-top:6px;font-size:11.5px;opacity:.7"></span></div></footer>
 
 <style>
@@ -723,6 +730,7 @@ let votes=new Map(),subs=new Map(),meta={map:{},hidden:[]};
 let TAGS=[];
 let myList=[],listBusy=false,listAgain=false,view=location.hash==="#my-sweetsuite"?"mine":location.hash==="#how-to"?"how":location.hash==="#my-apps"?"apps":location.hash==="#add-app"?"add":"all";
 let srcS=new Set(),typS=new Set();const many=e=>!!(e&&(e.ctrlKey||e.metaKey))||matchMedia("(hover: none)").matches;
+let openDet=new Set(),stdOpen=false;const phone=()=>matchMedia("(max-width: 600px)").matches;if(phone())document.getElementById("q").placeholder="Search apps, or type #tag";
 let myV={},busy=false,src="all",std="",fw="cc",mySV={},sel=new Set(),showAll=false,subj="all",typ="all",myHow={},myRep={},askId=null,groupBy="tag";
 
 const canon=t=>{let x=t,i=0;while(meta.map&&meta.map[x]&&i++<4)x=meta.map[x];return x};
@@ -769,7 +777,7 @@ function render(){if(view==="apps"){renderLaunch();return}
   $("selTags").innerHTML=[...sel].map(t=>`<button type="button" class="sel" data-un="${esc(t)}" aria-label="Remove #${esc(lab(t))}">#${esc(lab(t))} ✕</button>`).join("");
   $("taglist").innerHTML=all.slice(0,200).map(([t])=>`<option value="#${esc(t)}">`).join("");
   $("rtitle").textContent=view==="mine"?`My SweetSuite · ${vis.length} app${vis.length===1?"":"s"}`:sel.size||words.length||srcS.size||subj!=="all"||typS.size||std?`${vis.length} app${vis.length===1?"":"s"} match`:"All apps";
-  document.body.dataset.view=view;$("howBtn").setAttribute("aria-pressed",view==="how");$("addBtn").setAttribute("aria-pressed",view==="add");
+  document.body.dataset.view=view;{const n=myList.filter(id=>list.some(a=>a.id===id)).length;$("tabN").textContent=n;$("tabN").classList.toggle("z",!n)}{const t=$("stdTog");if(t){const on=!!(std&&NODE[std]);t.textContent=(on?"Standards: "+NODE[std].n:"Standards")+(stdOpen?" ▴":" ▾");t.classList.toggle("on",on);t.setAttribute("aria-expanded",stdOpen);document.body.classList.toggle("std-open",stdOpen)}}$("howBtn").setAttribute("aria-pressed",view==="how");$("addBtn").setAttribute("aria-pressed",view==="add");
   $("myN").textContent=myList.filter(id=>list.some(a=>a.id===id)).length;$("myBtn").setAttribute("aria-pressed",view==="mine");$("mybar").classList.toggle("on",view==="mine");
   const voters=[...votes.values()].filter(d=>Object.keys(d.v||{}).length).length;
   $("stats").innerHTML=`<span><b>${list.length}</b>apps</span><span><b>${TAGS.length-1}</b>tags</span><span><b>${srcs.length-1}</b>sources</span><span><b>${voters}</b>teachers voting</span>`;
@@ -793,17 +801,17 @@ function card(a,m,hm){
   const saved=myList.includes(a.id);
   const facts=a.facts.map(f=>`<span class="fk">✓ ${esc(f)}</span>`).join("")+`<span class="fk unk">Login and data: not checked yet</span>`;
   const ask=askId===a.id?`<div class="ask">How do you use it? <span class="note">Optional</span><div class="hw">${HOW.map(([k,l])=>`<button type="button" data-how="${esc(a.id)}" data-k="${k}" aria-pressed="${myHow[a.id]===k}">${l}</button>`).join("")}<button type="button" data-noask="1">No thanks</button></div><div class="askstd">Which standards did it help you teach? <button type="button" data-pick="${esc(a.id)}">+ Add standards</button></div></div>`:"";
-  return `<article class="card" data-s="${a.src}"><div class="ch"><div class="src"><b>${esc(SRC[a.src][0])}</b>${a.by?" · "+esc(a.by):""}</div><button class="save-b" data-save="${esc(a.id)}" aria-pressed="${saved}" aria-label="${saved?"Remove from":"Save to"} My SweetSuite">${saved?"★ Saved":"☆ Save"}</button></div><h3>${title}</h3>
+  return `<article class="card${openDet.has(a.id)?" open":""}" data-s="${a.src}"><div class="ch"><div class="src"><b>${esc(SRC[a.src][0])}</b>${a.by?" · "+esc(a.by):""}</div><button class="save-b" data-save="${esc(a.id)}" aria-pressed="${saved}" aria-label="${saved?"Remove from":"Save to"} My SweetSuite">${saved?"★ Saved":"☆ Save"}</button></div><h3>${title}</h3>
   <p class="desc${a.d?"":" miss"}">${a.d?esc(a.d):"No description from the maker yet. Tags help teachers find it."}</p>
-  <div class="sec">Catalog</div><div class="cat"><button class="cc" data-typ="${esc(a.typ)}">${esc(a.typ)}</button></div>
+  <div class="cdet" id="det-${esc(a.id)}"><div class="sec">Catalog</div><div class="cat"><button class="cc" data-typ="${esc(a.typ)}">${esc(a.typ)}</button></div>
   <div class="sec">Subject and grade tags</div><div class="tree">${treeChips(a,m)}</div>
   <div class="sec sech">Standards<button type="button" class="pkb sm" data-pick="${esc(a.id)}" aria-label="Add standards to ${esc(a.t)}">+ Add standards</button></div>${a.stdInfo&&a.stdInfo.length?`<div class="stds">${a.stdInfo.map(s=>`<span class="sv${s.keep?"":" drop"}"><span class="tip" role="tooltip"><b>${esc(s.c)}</b>${esc(pathOf(s.c))}<small>${s.src==="ai"?"AI starter match":s.src==="maker"?"Added with the app":"Suggested by a teacher"} · ✓ ${s.up} ✗ ${s.down}${s.keep?"":" · dropped by votes"}<br>Click the code to see every app for it.</small></span><button class="cc std" data-std="${esc(nodeOf(s.c))}" aria-label="${esc(s.c)}: ${esc(pathOf(s.c))}">${esc(s.c)}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="1" aria-pressed="${s.mine===1}" aria-label="${esc(s.c)} fits: ${s.up}">✓ ${s.up}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="-1" aria-pressed="${s.mine===-1}" aria-label="${esc(s.c)} doesn't fit: ${s.down}">✗ ${s.down}</button></span>`).join("")}</div>`:`<span class="note">No standards yet.</span>`}
   
   <div class="sec">Checked facts</div><div class="facts">${facts}</div>
   <div class="sec">Hashtags</div><div class="tags">${tags.map(([t,e])=>`<span class="t${e.mine?" on":""}${sel.has(t)?" hit":""}"><button data-tag="${esc(t)}" title="Show apps tagged #${esc(t)}">#${esc(t)}</button>${e.mine?`<button class="tx" data-vote="${esc(a.id)}" data-t="${esc(t)}" aria-label="Remove your #${esc(t)} tag">✕</button>`:""}</span>`).join("")||'<span class="note">No hashtags yet.</span>'}</div>
-  <form class="add" data-add="${esc(a.id)}"><input placeholder="Add a tag" data-ac="add" autocomplete="off" maxlength="31" aria-label="Add a tag to ${esc(a.t)}"><button>Add</button></form>
+  <form class="add" data-add="${esc(a.id)}"><input placeholder="Add a tag" data-ac="add" autocomplete="off" maxlength="31" aria-label="Add a tag to ${esc(a.t)}"><button>Add</button></form></div>
   <div class="useline"><button class="use-b" data-vote="${esc(a.id)}" data-t="${USE}" aria-pressed="${u.mine}" aria-label="${u.mine?"Take back I use it":"I use it"}">✓ #i-use-it!</button><div class="cnt"><b>${u.n}</b> teacher${u.n===1?"":"s"} use${u.n===1?"s":""} this<br><span class="note">${u.sem} this semester</span></div></div>
-  ${ask}<div class="foot"><span>${howLine(hm)}</span><button type="button" class="rep" data-rep="${esc(a.id)}">Report a problem</button></div></article>`}
+  ${ask}<button type="button" class="dtog" data-det="${esc(a.id)}" aria-expanded="${openDet.has(a.id)}" aria-controls="det-${esc(a.id)}">${openDet.has(a.id)?"Hide details ▴":"Tags, standards and details ▾"}</button><div class="foot"><span>${howLine(hm)}</span><button type="button" class="rep" data-rep="${esc(a.id)}">Report a problem</button></div></article>`}
 function cardOld(a,m){
   const u=m.get(USE),tags=[...m].filter(([t])=>t!==USE).sort((x,y)=>y[1].n-x[1].n||x[0].localeCompare(y[0]));
   const title=okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:esc(a.t);
@@ -908,7 +916,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(b.dataset.no){toggleNo(b.dataset.no,b.dataset.t);return}
   if(b.dataset.fw){fw=b.dataset.fw;std="";render();return}
   if(b.dataset.sv){toggleSV(b.dataset.sv,b.dataset.c,+b.dataset.d);return}
-  if("std" in b.dataset){const k=b.dataset.std;if(k&&NODE[k])fw=NODE[k].r;std=k;if(view!=="all")setView("all");else{render();if(!b.closest(".rows"))document.getElementById("stdBox").scrollIntoView({behavior:"smooth",block:"start"})}return}
+  if("std" in b.dataset){const k=b.dataset.std;if(phone())stdOpen=true;if(k&&NODE[k])fw=NODE[k].r;std=k;if(view!=="all")setView("all");else{render();if(!b.closest(".rows"))document.getElementById("stdBox").scrollIntoView({behavior:"smooth",block:"start"})}return}
   if(b.dataset.vote){toggle(b.dataset.vote,b.dataset.t);return}
   if(b.dataset.group){groupBy=b.dataset.group;render();return}
   if(b.dataset.how){setHow(b.dataset.how,b.dataset.k);return}
@@ -937,7 +945,7 @@ document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset.add)return
 document.addEventListener("submit",e=>{const f=e.target;if(!f.dataset.addstd)return;e.preventDefault();const i=f.querySelector("input"),c=normStd(i.value);
   if(!c){flash("Use a code like 3.NF.A.1 (Common Core math), 3-PS2-1 (NGSS) or D2.His.2.3-5 (C3 social studies).");return}toggleSV(f.dataset.addstd,c,1,true)});
 $("sform").addEventListener("submit",e=>{e.preventDefault();const q=$("q");const parts=q.value.split(/\s+/);const keep=[];for(const p of parts){if(p.startsWith("#")&&norm(p))sel.add(canon(norm(p)));else if(p)keep.push(p)}q.value=keep.join(" ");render()});
-function setView(v){view=v;try{history.replaceState(null,"",v==="mine"?"#my-sweetsuite":v==="how"?"#how-to":v==="apps"?"#my-apps":v==="add"?"#add-app":location.pathname+location.search)}catch(e){}render();window.scrollTo({top:0,behavior:"smooth"})}
+function setView(v){view=v;stdOpen=false;try{history.replaceState(null,"",v==="mine"?"#my-sweetsuite":v==="how"?"#how-to":v==="apps"?"#my-apps":v==="add"?"#add-app":location.pathname+location.search)}catch(e){}render();window.scrollTo({top:0,behavior:"smooth"})}
 const hv=()=>location.hash==="#my-sweetsuite"?"mine":location.hash==="#how-to"?"how":location.hash==="#my-apps"?"apps":location.hash==="#add-app"?"add":"all";
 window.addEventListener("hashchange",()=>{view=hv();render()});
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-go]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.go);if(t)t.scrollIntoView({behavior:"smooth"})});
@@ -1040,6 +1048,9 @@ function pkAdd(){const c=P.code;if(!c)return;dlg.close();
   if(P.to==="form"){if(!formStd.includes(c))formStd.push(c);drawFormStd();flash("Added "+c+". Add another, or finish the form.","subMsg")}
   else toggleSV(P.to,c,1,true)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.tab){const v=b.dataset.tab;if(v==="all"&&view==="all"){window.scrollTo({top:0,behavior:"smooth"});return}setView(v);return}
+  if(b.dataset.det){const id=b.dataset.det,c=b.closest(".card"),on=!openDet.has(id);on?openDet.add(id):openDet.delete(id);c.classList.toggle("open",on);b.setAttribute("aria-expanded",on);b.textContent=on?"Hide details ▴":"Tags, standards and details ▾";return}
+  if(b.id==="stdTog"){stdOpen=!stdOpen;render();return}
   if(b.id==="addBtn"){setView(view==="add"?"all":"add");return}
   if(b.dataset.goall){setView("all");return}
   if(b.dataset.pick){openPick(b.dataset.pick);return}
@@ -1107,4 +1118,59 @@ async function connect(){const C=window.SWEETSUITE||{};if(!C.supabaseUrl||!C.sup
 })();
 }
 </script>
+<style>
+.tabs,.dtog,.stdw{display:none}
+.cdet{display:contents}
+@media (max-width:600px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ /* Header: name and search only, pinned while scrolling */
+ .top{position:sticky;top:0;z-index:30;padding:10px 14px 12px}
+ .top .stats,.top .proto,#addBtn,#howBtn,#myBtn{display:none}
+ .brand svg{width:26px;height:26px}.brand h1{font-size:23px}
+ .sbox{margin-top:8px;padding:3px 6px 3px 10px}.sbox input{padding:7px 2px}
+ /* Filters: one row that scrolls sideways; standards fold into a button */
+ .rows{padding-top:12px;padding-bottom:0}
+ .rows .wrap{display:flex;flex-direction:column}
+ .mbar{order:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px 10px;padding:2px 14px 4px;-webkit-overflow-scrolling:touch}
+ .mbar::-webkit-scrollbar{display:none}
+ .mw{flex:none}.stdw{display:inline-flex}
+ .mb{min-height:40px;padding:6px 13px;font-size:14px}
+ .stdp{order:2;display:none;padding:12px;margin-bottom:12px}
+ body.std-open .stdp{display:block}
+ body[data-view=mine] .stdp,body[data-view=mine] .stdw{display:none!important}
+ .stdh h2{display:none}.fwt button{padding:6px 9px;font-size:12.5px}
+ .stdg{grid-template-columns:1fr 1fr;gap:6px}.sc{padding:7px 9px}.sc b{font-size:13.5px}
+ .sv .tip{display:none}
+ /* Results */
+ .band.res{padding-top:4px}
+ .rh{margin-bottom:10px}.rh h2{font-size:23px}
+ .grid{gap:12px}
+ .card{padding:12px 14px;gap:7px}.card h3{font-size:19px}.desc{font-size:14.5px}
+ .cdet{display:none}
+ .card.open .cdet{display:flex;flex-direction:column;gap:7px}
+ .dtog{display:block;width:100%;border:1.5px dashed var(--line);background:transparent;color:var(--blue);border-radius:10px;padding:9px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
+ .card.open .dtog{border-style:solid}
+ .use-b{min-height:40px;padding:6px 14px;font-size:14px}.save-b{min-height:38px;padding:6px 12px}
+ .vb,.hc button,.t button{min-height:36px}
+ .foot{flex-wrap:wrap}
+ .mybar{gap:6px}.mybar button{padding:7px 11px;font-size:14px}
+ #flash{bottom:calc(78px + env(safe-area-inset-bottom))}
+ .band{padding-left:14px;padding-right:14px}
+ /* Bottom tabs */
+ .tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:var(--slate);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+ .tabs::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,#8f2d1f 0 22%,#c2621f 22% 44%,#d9a03a 44% 58%,#5f7f4e 58% 72%,#2f5d85 72% 100%)}
+ .tabs button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#9fb1c3;font-size:11px;font-weight:800;line-height:1.15;padding:6px 2px 2px;min-height:54px;cursor:pointer;border-radius:12px;text-align:center}
+ .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .tabs [data-tab=mine] svg{fill:currentColor;stroke:none}
+ .tabs b:empty,.tabs b.z{display:none}
+ .tabs b{position:absolute;top:2px;left:calc(50% + 6px);background:#c2621f;color:#fff;border-radius:999px;font-size:10.5px;padding:0 6px;min-width:18px}
+ body[data-view=all] .tabs [data-tab=all],body[data-view=mine] .tabs [data-tab=mine],body[data-view=add] .tabs [data-tab=add],body[data-view=how] .tabs [data-tab=how]{color:#fff;background:rgba(255,255,255,.08)}
+ body[data-view=mine] .tabs [data-tab=mine]{color:#f0915a}
+ /* Pages */
+ .panel{padding:16px}.step{padding:16px}.hh{font-size:28px}.lede{font-size:16px}
+ .phone.on{padding:14px}
+ .spk{max-height:86vh}
+ .mp{z-index:42}.mback.on{z-index:41}
+}
+</style>
 </body></html>

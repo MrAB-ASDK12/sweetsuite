@@ -793,6 +793,7 @@ function myGroups(vis,S){const G=new Map(),add=(k,a)=>{if(!G.has(k))G.set(k,[]);
   else{const tagsOf=a=>[...S.get(a.id)].filter(([t,e])=>t!==USE&&e.n&&!GRADE.test(t)).map(([t])=>t);const f=new Map();for(const a of vis)for(const t of tagsOf(a))f.set(t,(f.get(t)||0)+1);
     for(const a of vis){let best=null,bf=0;for(const t of tagsOf(a)){const n=f.get(t);if(n>bf||(n===bf&&best&&t<best)){best=t;bf=n}}add(best&&bf>1?"#"+best:"Other saved apps",a)}}
   return[...G].sort((x,y)=>(x[0]==="Other saved apps")-(y[0]==="Other saved apps")||y[1].length-x[1].length||x[0].localeCompare(y[0]))}
+function stdBlock(a){return `<div class="sec sech">Standards<button type="button" class="pkb sm" data-pick="${esc(a.id)}" aria-label="Add standards to ${esc(a.t)}">+ Add standards</button></div>${a.stdInfo&&a.stdInfo.length?`<div class="stds">${a.stdInfo.map(s=>`<span class="sv${s.keep?"":" drop"}"><span class="tip" role="tooltip"><b>${esc(s.c)}</b>${esc(pathOf(s.c))}<small>${s.src==="ai"?"AI starter match":s.src==="maker"?"Added with the app":"Suggested by a teacher"} · ✓ ${s.up} ✗ ${s.down}${s.keep?"":" · dropped by votes"}<br>Click the code to see every app for it.</small></span><button class="cc std" data-std="${esc(nodeOf(s.c))}" aria-label="${esc(s.c)}: ${esc(pathOf(s.c))}">${esc(s.c)}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="1" aria-pressed="${s.mine===1}" aria-label="${esc(s.c)} fits: ${s.up}">✓ ${s.up}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="-1" aria-pressed="${s.mine===-1}" aria-label="${esc(s.c)} doesn't fit: ${s.down}">✗ ${s.down}</button></span>`).join("")}</div>`:`<span class="note">No standards yet.</span>`}`}
 function card(a,m,hm){
   const u=m.get(USE),all=[...m].filter(([t,e])=>t!==USE&&e.n);
   const grades=all.filter(([t])=>GRADE.test(t)).map(([t])=>t).sort((x,y)=>gOrd(x)-gOrd(y)),areas=all.filter(([t])=>AREAS.has(t)).map(([t])=>t);
@@ -805,13 +806,13 @@ function card(a,m,hm){
   <p class="desc${a.d?"":" miss"}">${a.d?esc(a.d):"No description from the maker yet. Tags help teachers find it."}</p>
   <div class="cdet" id="det-${esc(a.id)}"><div class="sec">Catalog</div><div class="cat"><button class="cc" data-typ="${esc(a.typ)}">${esc(a.typ)}</button></div>
   <div class="sec">Subject and grade tags</div><div class="tree">${treeChips(a,m)}</div>
-  <div class="sec sech">Standards<button type="button" class="pkb sm" data-pick="${esc(a.id)}" aria-label="Add standards to ${esc(a.t)}">+ Add standards</button></div>${a.stdInfo&&a.stdInfo.length?`<div class="stds">${a.stdInfo.map(s=>`<span class="sv${s.keep?"":" drop"}"><span class="tip" role="tooltip"><b>${esc(s.c)}</b>${esc(pathOf(s.c))}<small>${s.src==="ai"?"AI starter match":s.src==="maker"?"Added with the app":"Suggested by a teacher"} · ✓ ${s.up} ✗ ${s.down}${s.keep?"":" · dropped by votes"}<br>Click the code to see every app for it.</small></span><button class="cc std" data-std="${esc(nodeOf(s.c))}" aria-label="${esc(s.c)}: ${esc(pathOf(s.c))}">${esc(s.c)}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="1" aria-pressed="${s.mine===1}" aria-label="${esc(s.c)} fits: ${s.up}">✓ ${s.up}</button><button class="vb" data-sv="${esc(a.id)}" data-c="${esc(s.c)}" data-d="-1" aria-pressed="${s.mine===-1}" aria-label="${esc(s.c)} doesn't fit: ${s.down}">✗ ${s.down}</button></span>`).join("")}</div>`:`<span class="note">No standards yet.</span>`}
+  <div class="stdin">${stdBlock(a)}</div>
   
   <div class="sec">Checked facts</div><div class="facts">${facts}</div>
   <div class="sec">Hashtags</div><div class="tags">${tags.map(([t,e])=>`<span class="t${e.mine?" on":""}${sel.has(t)?" hit":""}"><button data-tag="${esc(t)}" title="Show apps tagged #${esc(t)}">#${esc(t)}</button>${e.mine?`<button class="tx" data-vote="${esc(a.id)}" data-t="${esc(t)}" aria-label="Remove your #${esc(t)} tag">✕</button>`:""}</span>`).join("")||'<span class="note">No hashtags yet.</span>'}</div>
   <form class="add" data-add="${esc(a.id)}"><input placeholder="Add a tag" data-ac="add" autocomplete="off" maxlength="31" aria-label="Add a tag to ${esc(a.t)}"><button>Add</button></form></div>
   <div class="useline"><button class="use-b" data-vote="${esc(a.id)}" data-t="${USE}" aria-pressed="${u.mine}" aria-label="${u.mine?"Take back I use it":"I use it"}">✓ #i-use-it!</button><div class="cnt"><b>${u.n}</b> teacher${u.n===1?"":"s"} use${u.n===1?"s":""} this<br><span class="note">${u.sem} this semester</span></div></div>
-  ${ask}<button type="button" class="dtog" data-det="${esc(a.id)}" aria-expanded="${openDet.has(a.id)}" aria-controls="det-${esc(a.id)}">${openDet.has(a.id)?"Hide details ▴":"Tags, standards and details ▾"}</button><div class="foot"><span>${howLine(hm)}</span><button type="button" class="rep" data-rep="${esc(a.id)}">Report a problem</button></div></article>`}
+  ${ask}<div class="stdout">${stdBlock(a)}</div><button type="button" class="dtog" data-det="${esc(a.id)}" aria-expanded="${openDet.has(a.id)}" aria-controls="det-${esc(a.id)}">${openDet.has(a.id)?"Hide details ▴":"Tags and details ▾"}</button><div class="foot"><span>${howLine(hm)}</span><button type="button" class="rep" data-rep="${esc(a.id)}">Report a problem</button></div></article>`}
 function cardOld(a,m){
   const u=m.get(USE),tags=[...m].filter(([t])=>t!==USE).sort((x,y)=>y[1].n-x[1].n||x[0].localeCompare(y[0]));
   const title=okUrl(a.url)?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.t)}</a>`:esc(a.t);
@@ -1049,7 +1050,7 @@ function pkAdd(){const c=P.code;if(!c)return;dlg.close();
   else toggleSV(P.to,c,1,true)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.tab){const v=b.dataset.tab;if(v==="all"&&view==="all"){window.scrollTo({top:0,behavior:"smooth"});return}setView(v);return}
-  if(b.dataset.det){const id=b.dataset.det,c=b.closest(".card"),on=!openDet.has(id);on?openDet.add(id):openDet.delete(id);c.classList.toggle("open",on);b.setAttribute("aria-expanded",on);b.textContent=on?"Hide details ▴":"Tags, standards and details ▾";return}
+  if(b.dataset.det){const id=b.dataset.det,c=b.closest(".card"),on=!openDet.has(id);on?openDet.add(id):openDet.delete(id);c.classList.toggle("open",on);b.setAttribute("aria-expanded",on);b.textContent=on?"Hide details ▴":"Tags and details ▾";return}
   if(b.id==="stdTog"){stdOpen=!stdOpen;render();return}
   if(b.id==="addBtn"){setView(view==="add"?"all":"add");return}
   if(b.dataset.goall){setView("all");return}
@@ -1121,6 +1122,7 @@ async function connect(){const C=window.SWEETSUITE||{};if(!C.supabaseUrl||!C.sup
 <style>
 .tabs,.dtog,.stdw{display:none}
 .cdet{display:contents}
+.stdin{display:contents}.stdout{display:none}
 @media (max-width:600px){
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  /* Header: name and search only, pinned while scrolling */
@@ -1147,6 +1149,9 @@ async function connect(){const C=window.SWEETSUITE||{};if(!C.supabaseUrl||!C.sup
  .grid{gap:12px}
  .card{padding:12px 14px;gap:7px}.card h3{font-size:19px}.desc{font-size:14.5px}
  .cdet{display:none}
+ .stdin{display:none}
+ .stdout{display:flex;flex-direction:column;gap:7px;border-top:1px solid var(--line);padding-top:9px}
+ .stdout .sv .cc.std{font-size:13px;padding:5px 9px}
  .card.open .cdet{display:flex;flex-direction:column;gap:7px}
  .dtog{display:block;width:100%;border:1.5px dashed var(--line);background:transparent;color:var(--blue);border-radius:10px;padding:9px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px}
  .card.open .dtog{border-style:solid}
